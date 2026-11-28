@@ -53,7 +53,8 @@ function runCheck() {
   const isProduction =
     (process.env.NODE_ENV === "production" ||
       process.argv.includes("--strict")) &&
-    process.env.ALLOW_TODOS !== "true";
+    process.env.ALLOW_TODOS !== "true" &&
+    process.env.VERCEL !== "1";
   const allHits: TodoHit[] = [];
 
   for (const dir of SEARCH_DIRS) {

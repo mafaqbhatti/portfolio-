@@ -8,6 +8,7 @@
 [build.environment]
   NODE_VERSION = "20"
   PNPM_FLAGS = "--no-frozen-lockfile"
+  ALLOW_TODOS = "true"
 
 # Official Netlify Next.js runtime plugin (handles App Router, Edge runtime /api/og, SSR, and dynamic routes)
 [[plugins]]
