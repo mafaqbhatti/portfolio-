@@ -6,13 +6,12 @@ import {
   DecisionCard,
 } from "./case-study-layout";
 import { GraphRAGDiagram } from "@/components/diagrams/graphrag-diagram";
-import { flagshipProjects } from "@/content/projects";
+import { getProjectWithNeighbors } from "@/content/projects";
 import { ExternalLink } from "lucide-react";
 
 export function FinOpsGraphRAGStudy() {
-  const prevProject = flagshipProjects[0];
-  const project = flagshipProjects[1];
-  const nextProject = flagshipProjects[2];
+  const { prevProject, project, nextProject } =
+    getProjectWithNeighbors("finops-graphrag");
 
   return (
     <CaseStudyLayout

@@ -4,6 +4,7 @@ const PAGES = [
   "/",
   "/resume",
   "/work/flood-forecasting",
+  "/work/fencekeep",
   "/work/finops-graphrag",
   "/work/market-intelligence",
   "/work/hireflow-recruitment",

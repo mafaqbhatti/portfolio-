@@ -32,6 +32,27 @@ export function SelectedWork() {
             </div>
           </div>
         );
+      case "fencekeep":
+        return (
+          <div className="w-full h-full p-4 flex flex-col justify-between bg-surface border border-border rounded shadow-xl">
+            <div className="font-mono text-[10px] text-text-muted flex justify-between">
+              <span>KNOWLEDGE GRAPH MEMORY</span>
+              <span className="text-cyan font-semibold">85% STRICT EVAL</span>
+            </div>
+            <div className="py-2">
+              <div className="text-xs font-mono text-text font-bold mb-1">
+                FalkorDB + Graph Agent + MCP
+              </div>
+              <div className="text-[11px] text-text-muted">
+                34/40 strict vs 22/40 dense RAG · Verbatim quotes &amp; drift
+                alerts
+              </div>
+            </div>
+            <div className="font-mono text-[10px] text-text-faint">
+              Python 3.12 · FastAPI · React 19 · Cypher
+            </div>
+          </div>
+        );
       case "finops-graphrag":
         return (
           <div className="w-full h-full p-4 flex flex-col justify-between bg-surface border border-border rounded shadow-xl">

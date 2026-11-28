@@ -6,13 +6,13 @@ import {
   DecisionCard,
 } from "./case-study-layout";
 import { HireFlowDiagram } from "@/components/diagrams/hireflow-diagram";
-import { flagshipProjects } from "@/content/projects";
+import { getProjectWithNeighbors } from "@/content/projects";
 import { ExternalLink } from "lucide-react";
 
 export function HireFlowStudy() {
-  const prevProject = flagshipProjects[2];
-  const project = flagshipProjects[3];
-  const nextProject = flagshipProjects[4];
+  const { prevProject, project, nextProject } = getProjectWithNeighbors(
+    "hireflow-recruitment"
+  );
 
   return (
     <CaseStudyLayout

@@ -128,6 +128,7 @@ export const stackCategories: StackCategory[] = [
         name: "Python",
         usedIn: [
           "Flood Forecasting",
+          "Fencekeep",
           "FinOps GraphRAG",
           "MarketMind",
           "AgenticHire",
@@ -138,6 +139,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "TypeScript / JavaScript",
         usedIn: [
+          "Fencekeep Web UI (React 19)",
           "MarketMind UI",
           "AssessOps CBT Platform",
           "Portfolio Website",
@@ -211,10 +213,17 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Groq LPU & Gemini",
         usedIn: [
+          "Fencekeep",
           "MarketMind",
           "ATS Resume Compiler",
           "FinOps GraphRAG",
           "AgenticHire",
+        ],
+      },
+      {
+        name: "MCP (Model Context Protocol)",
+        usedIn: [
+          "Fencekeep (16 read-only knowledge graph tools for Claude & Cursor)",
         ],
       },
       {
@@ -230,6 +239,7 @@ export const stackCategories: StackCategory[] = [
         name: "FastAPI",
         usedIn: [
           "ElevenSoftwares production microservices",
+          "Fencekeep",
           "FinOps GraphRAG",
           "AgenticHire",
           "ATS Resume Compiler",
@@ -238,6 +248,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Server-Sent Events (SSE)",
         usedIn: [
+          "Fencekeep (Streaming graph agent answers)",
           "LLM Streaming (Token-by-token generation)",
           "AgenticHire real-time agent output",
         ],
@@ -291,6 +302,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Selenium & Pytest",
         usedIn: [
+          "Fencekeep (68 unit & integration tests)",
           "AssessOps (Automated headless E2E testing container)",
           "MLOps Blueprint unit suites",
         ],
@@ -303,6 +315,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Docker & Docker Compose",
         usedIn: [
+          "Fencekeep",
           "AssessOps microservices",
           "FinOps GraphRAG",
           "MarketMind",
@@ -323,7 +336,18 @@ export const stackCategories: StackCategory[] = [
       },
       {
         name: "AWS (EC2, S3, Lambda, ECR)",
-        usedIn: ["MLOps Production Blueprint", "FinOps GraphRAG", "MarketMind"],
+        usedIn: [
+          "Fencekeep (EC2 t3.small + S3 + SSM)",
+          "MLOps Production Blueprint",
+          "FinOps GraphRAG",
+          "MarketMind",
+        ],
+      },
+      {
+        name: "FalkorDB & Cypher",
+        usedIn: [
+          "Fencekeep (Multi-tenant knowledge graphs, vector & fulltext indexes, graph algorithms)",
+        ],
       },
       {
         name: "PostgreSQL & MongoDB",

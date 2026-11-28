@@ -36,8 +36,42 @@ export const flagshipProjects: FlagshipProject[] = [
     ],
   },
   {
-    slug: "finops-graphrag",
+    slug: "fencekeep",
     index: "02",
+    title: "Fencekeep — Engineering Decision Knowledge Graph",
+    headline:
+      "Multi-tenant FalkorDB knowledge graph that traces why decisions were made, flags premise drift, and grounds answers with verified quotes",
+    outcome:
+      "34/40 (85%) strict accuracy vs 22/40 (55%) dense vector RAG, with 5/5 expert routing and 3/3 impact analysis",
+    role: "Lead AI & Knowledge Graph Engineer",
+    year: "2026",
+    timeframe: "Aug 2026 – Nov 2026",
+    stack: [
+      "Python 3.12",
+      "FalkorDB",
+      "FastAPI",
+      "React 19",
+      "MCP",
+      "Cypher",
+      "Docker Compose",
+    ],
+    heroMetric: {
+      value: "85%",
+      label: "Strict Eval (vs 55% Vector RAG)",
+    },
+    metricsFootnote:
+      "Evaluated on 40 ground-truth engineering questions across 13 public FalkorDB repositories (25) and the Orbiton company workspace (15) using NVIDIA Nemotron 3.5 Super and GPT-OSS-120B judging.",
+    summary: [
+      "Built a structure-first engineering knowledge graph on FalkorDB ingesting GitHub PRs, issues, reviews, Slack exports, Jira/Linear tickets, ADRs, postmortems, runbooks, and org charts into isolated per-workspace graphs.",
+      "Enforced strict verbatim quote verification (>=90% normalized match), two-model consensus drift detection against later sources, and an answer citation ledger backed by an (:Answer)-[:USED]->(...) audit trail.",
+      "Exposed 19 graph tools (including 16 read-only MCP tools), 4 engineering workflows (Change Impact, Incident Memory, Decision Guard, Handoff Plan), OKF wiki export, and approval-gated GitHub actions.",
+    ],
+    repoUrl: "https://github.com/mafaqbhatti/Fencekeep",
+    markers: [],
+  },
+  {
+    slug: "finops-graphrag",
+    index: "03",
     title: "FinOps GraphRAG Engine",
     headline: "Knowledge graph retrieval engine with 50× lower inference cost",
     outcome:
@@ -72,7 +106,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "market-intelligence",
-    index: "03",
+    index: "04",
     title: "Distributed Multi-Agent Market Intelligence System",
     headline:
       "Parallel fan-out / fan-in multi-agent system on LangGraph and Groq",
@@ -98,7 +132,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "hireflow-recruitment",
-    index: "04",
+    index: "05",
     title: "HireFlow AI Recruitment Platform",
     headline:
       "Autonomous 5-agent AI recruitment pipeline compressing weeks into 3 minutes",
@@ -133,7 +167,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "nerf-turntable",
-    index: "05",
+    index: "06",
     title: "NeRF Turntable — 2D to 3D Neural View Synthesis",
     headline:
       "From-scratch PyTorch Neural Radiance Field synthesizing 360° novel views from circular photographs",
@@ -167,6 +201,21 @@ export const flagshipProjects: FlagshipProject[] = [
     markers: [],
   },
 ];
+
+export function getProjectWithNeighbors(slug: string) {
+  const index = flagshipProjects.findIndex((p) => p.slug === slug);
+  if (index === -1) {
+    throw new Error(`Unknown flagship project slug: ${slug}`);
+  }
+  return {
+    prevProject: index > 0 ? flagshipProjects[index - 1] : undefined,
+    project: flagshipProjects[index],
+    nextProject:
+      index < flagshipProjects.length - 1
+        ? flagshipProjects[index + 1]
+        : undefined,
+  };
+}
 
 export const compactProjects: CompactProject[] = [
   {

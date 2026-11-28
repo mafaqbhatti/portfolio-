@@ -6,12 +6,11 @@ import {
   DecisionCard,
 } from "./case-study-layout";
 import { NeRFDiagram } from "@/components/diagrams/nerf-diagram";
-import { flagshipProjects } from "@/content/projects";
+import { getProjectWithNeighbors } from "@/content/projects";
 import { ExternalLink } from "lucide-react";
 
 export function NeRFTurntableStudy() {
-  const prevProject = flagshipProjects[3];
-  const project = flagshipProjects[4];
+  const { prevProject, project } = getProjectWithNeighbors("nerf-turntable");
 
   return (
     <CaseStudyLayout project={project} prevProject={prevProject}>

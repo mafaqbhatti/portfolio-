@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { flagshipProjects } from "@/content/projects";
 import { FloodForecastingStudy } from "@/components/work/flood-forecasting-study";
+import { FencekeepStudy } from "@/components/work/fencekeep-study";
 import { FinOpsGraphRAGStudy } from "@/components/work/finops-graphrag-study";
 import { MarketIntelligenceStudy } from "@/components/work/market-intelligence-study";
 import { HireFlowStudy } from "@/components/work/hireflow-study";
@@ -53,6 +54,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
   switch (slug) {
     case "flood-forecasting":
       return <FloodForecastingStudy />;
+    case "fencekeep":
+      return <FencekeepStudy />;
     case "finops-graphrag":
       return <FinOpsGraphRAGStudy />;
     case "market-intelligence":

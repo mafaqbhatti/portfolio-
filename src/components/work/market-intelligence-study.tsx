@@ -6,13 +6,13 @@ import {
   DecisionCard,
 } from "./case-study-layout";
 import { MarketIntelligenceDiagram } from "@/components/diagrams/market-intelligence-diagram";
-import { flagshipProjects } from "@/content/projects";
+import { getProjectWithNeighbors } from "@/content/projects";
 import { TodoMarker } from "@/components/ui/todo-marker";
 
 export function MarketIntelligenceStudy() {
-  const prevProject = flagshipProjects[1];
-  const project = flagshipProjects[2];
-  const nextProject = flagshipProjects[3];
+  const { prevProject, project, nextProject } = getProjectWithNeighbors(
+    "market-intelligence"
+  );
 
   return (
     <CaseStudyLayout

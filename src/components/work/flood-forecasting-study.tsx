@@ -6,12 +6,11 @@ import {
   DecisionCard,
 } from "./case-study-layout";
 import { FloodPipelineDiagram } from "@/components/diagrams/flood-pipeline-diagram";
-import { flagshipProjects } from "@/content/projects";
+import { getProjectWithNeighbors } from "@/content/projects";
 import { TodoMarker } from "@/components/ui/todo-marker";
 
 export function FloodForecastingStudy() {
-  const project = flagshipProjects[0];
-  const nextProject = flagshipProjects[1];
+  const { project, nextProject } = getProjectWithNeighbors("flood-forecasting");
 
   return (
     <CaseStudyLayout project={project} nextProject={nextProject}>
