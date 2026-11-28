@@ -331,9 +331,9 @@ export function FencekeepStudy() {
         </p>
 
         {/* Highlighted Metrics Table 1: Overall 4-System Benchmark */}
-        <div className="my-6 border border-accent/40 rounded-lg overflow-hidden shadow-sm">
-          <div className="px-4 py-2.5 bg-accent/10 border-b border-accent/30 flex items-center justify-between font-mono text-[11px]">
-            <span className="text-accent font-semibold uppercase tracking-wider">
+        <div className="my-6 border border-accent rounded-lg overflow-hidden shadow-sm">
+          <div className="px-4 py-2.5 bg-accent-subtle border-b hairline-b flex items-center justify-between font-mono text-[11px]">
+            <span className="text-text font-semibold uppercase tracking-wider">
               Benchmark 01 · Overall 4-System Comparison (40 Questions)
             </span>
             <span className="text-text-muted">eval/results.md</span>
@@ -350,8 +350,8 @@ export function FencekeepStudy() {
                   <th className="py-3 px-4 font-medium">Avg Latency</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border bg-surface-2/40">
-                <tr className="bg-accent/10">
+              <tbody className="divide-y divide-border bg-surface">
+                <tr className="bg-accent-subtle">
                   <td className="py-3 px-4 text-accent font-bold">
                     fencekeep{" "}
                     <span className="text-[10px] text-text-muted font-normal block">
@@ -446,7 +446,7 @@ export function FencekeepStudy() {
                   <th className="py-3 px-4 font-medium">keyword RAG</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border bg-surface-2/40">
+              <tbody className="divide-y divide-border bg-surface">
                 <tr>
                   <td className="py-2.5 px-4 text-text font-medium">
                     why (17){" "}
@@ -459,7 +459,7 @@ export function FencekeepStudy() {
                   <td className="py-2.5 px-4 text-text-muted">14/17</td>
                   <td className="py-2.5 px-4 text-text-faint">3/17</td>
                 </tr>
-                <tr className="bg-accent/10">
+                <tr className="bg-accent-subtle">
                   <td className="py-2.5 px-4 text-text font-medium">
                     who (5){" "}
                     <span className="text-text-muted font-normal">
@@ -471,7 +471,7 @@ export function FencekeepStudy() {
                   <td className="py-2.5 px-4 text-text-faint">0/5</td>
                   <td className="py-2.5 px-4 text-text-faint">1/5</td>
                 </tr>
-                <tr className="bg-accent/10">
+                <tr className="bg-accent-subtle">
                   <td className="py-2.5 px-4 text-text font-medium">
                     impact (3){" "}
                     <span className="text-text-muted font-normal">
@@ -483,7 +483,7 @@ export function FencekeepStudy() {
                   <td className="py-2.5 px-4 text-text-faint">0/3</td>
                   <td className="py-2.5 px-4 text-text-faint">0/3</td>
                 </tr>
-                <tr className="bg-accent/10">
+                <tr className="bg-accent-subtle">
                   <td className="py-2.5 px-4 text-text font-medium">
                     history (2){" "}
                     <span className="text-text-muted font-normal">
@@ -495,7 +495,7 @@ export function FencekeepStudy() {
                   <td className="py-2.5 px-4 text-text-faint">0/2</td>
                   <td className="py-2.5 px-4 text-text-faint">0/2</td>
                 </tr>
-                <tr className="bg-accent/10">
+                <tr className="bg-accent-subtle">
                   <td className="py-2.5 px-4 text-text font-medium">
                     risk (3){" "}
                     <span className="text-text-muted font-normal">

@@ -189,6 +189,21 @@ html.light .site-header[data-scrolled="true"] {
   border-radius: 4px;
 }
 
+/* Proof strip cards: subgrid row alignment with safe cascade fallback */
+.proof-slab {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+@media (min-width: 640px) {
+  @supports (grid-template-rows: subgrid) {
+    .proof-slab {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
 /* Respect user's motion preferences per Hallmark Floor Rule 7 */
 @media (prefers-reduced-motion: reduce) {
   *,

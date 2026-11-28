@@ -42,6 +42,9 @@ export interface ProofMetric {
   value: string;
   unit?: string;
   label: string;
+  source?: string;
+  badge?: string;
+  featured?: boolean;
   description: string;
   methodLink: string;
   permissionMarker?: string;

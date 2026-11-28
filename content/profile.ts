@@ -78,17 +78,24 @@ export const experiences: ExperienceItem[] = [
 
 export const proofMetrics: ProofMetric[] = [
   {
-    id: "rag-cost",
-    value: "50×",
-    label: "Lower RAG Inference Cost",
+    id: "fencekeep-eval",
+    value: "85%",
+    unit: "34/40 Strict",
+    label: "Knowledge Graph Eval Accuracy",
+    source: "Fencekeep",
+    badge: "40-Q Benchmark",
+    featured: true,
     description:
-      "Reduced inference cost relative to traditional dense-vector pipelines via LightRAG graph entity caching.",
-    methodLink: "/work/finops-graphrag#evaluation",
+      "34/40 strict (31/40 judged) on 40 ground-truth engineering questions vs. 22/40 (55%) dense vector RAG, scoring 5/5 on expert routing and 3/3 on impact.",
+    methodLink: "/work/fencekeep#evaluation",
   },
   {
     id: "agent-speed",
     value: "5×",
+    unit: "Speedup",
     label: "Faster Execution",
+    source: "MarketMind",
+    badge: "Parallel Fan-Out",
     description:
       "Parallel fan-out execution across 5 specialist agents compared to sequential LLM workflow runs.",
     methodLink: "/work/market-intelligence#evaluation",
@@ -98,6 +105,8 @@ export const proofMetrics: ProofMetric[] = [
     value: "84.5%",
     unit: "Recall",
     label: "Held-Out Inundation Recall",
+    source: "Flood Forecasting",
+    badge: "19,964 Samples",
     description:
       "Disaster-critical sensitivity prioritizing zero-miss flood detection across 19,964 held-out samples (Recall: 0.8435 / 84.5%, IoU: 0.6496, Dice: 0.7876).",
     methodLink: "/work/flood-forecasting#evaluation",
@@ -105,7 +114,10 @@ export const proofMetrics: ProofMetric[] = [
   {
     id: "retrieval-cut",
     value: "70%",
+    unit: "Time Saved",
     label: "Faster Knowledge Retrieval",
+    source: "ElevenSoftwares",
+    badge: "Production",
     description:
       "Reduced manual verification and document search time across enterprise knowledge bases via production RAG & GraphRAG pipelines at ElevenSoftwares.",
     methodLink: "#experience",
@@ -211,9 +223,9 @@ export const stackCategories: StackCategory[] = [
         ],
       },
       {
-        name: "Groq LPU & Gemini",
+        name: "Groq, Gemini & Multi-Provider LLMs",
         usedIn: [
-          "Fencekeep",
+          "Fencekeep (Groq · NVIDIA Nemotron · Cloudflare Workers AI · Gemini failover)",
           "MarketMind",
           "ATS Resume Compiler",
           "FinOps GraphRAG",
@@ -223,7 +235,14 @@ export const stackCategories: StackCategory[] = [
       {
         name: "MCP (Model Context Protocol)",
         usedIn: [
-          "Fencekeep (16 read-only knowledge graph tools for Claude & Cursor)",
+          "Fencekeep (16 read-only knowledge graph tools over stdio, SSE & HTTP)",
+        ],
+      },
+      {
+        name: "Pydantic v2 & Structured Outputs",
+        usedIn: [
+          "Fencekeep (Schema-constrained extraction, 2-model drift checks & settings)",
+          "FinOps GraphRAG & FastAPI contracts",
         ],
       },
       {
@@ -239,7 +258,7 @@ export const stackCategories: StackCategory[] = [
         name: "FastAPI",
         usedIn: [
           "ElevenSoftwares production microservices",
-          "Fencekeep",
+          "Fencekeep (REST + SSE API & lifespan graph store)",
           "FinOps GraphRAG",
           "AgenticHire",
           "ATS Resume Compiler",
@@ -248,9 +267,18 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Server-Sent Events (SSE)",
         usedIn: [
-          "Fencekeep (Streaming graph agent answers)",
+          "Fencekeep (Streaming cited agent steps & reasoning subgraphs)",
           "LLM Streaming (Token-by-token generation)",
           "AgenticHire real-time agent output",
+        ],
+      },
+      {
+        name: "React 19, Vite & Next.js",
+        usedIn: [
+          "Fencekeep (React 19, Vite, Tailwind v4, react-force-graph-2d)",
+          "HireFlow (Next.js 14 portal)",
+          "NeRF Turntable (React 19 studio)",
+          "Portfolio Website (Next.js 15)",
         ],
       },
       {
@@ -300,11 +328,24 @@ export const stackCategories: StackCategory[] = [
         ],
       },
       {
+        name: "LLM & RAG Evaluation Harnesses",
+        usedIn: [
+          "Fencekeep (40-question strict & LLM-as-judge suite vs. Dense/Keyword RAG)",
+          "FinOps GraphRAG (Token & cost telemetry)",
+        ],
+      },
+      {
         name: "Selenium & Pytest",
         usedIn: [
-          "Fencekeep (68 unit & integration tests)",
+          "Fencekeep (68 unit, logic & integration tests via pytest-asyncio)",
           "AssessOps (Automated headless E2E testing container)",
           "MLOps Blueprint unit suites",
+        ],
+      },
+      {
+        name: "mypy (strict), Ruff & uv",
+        usedIn: [
+          "Fencekeep (Strict Python 3.12 type checking, Ruff linting & uv packaging)",
         ],
       },
     ],
@@ -315,11 +356,18 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Docker & Docker Compose",
         usedIn: [
-          "Fencekeep",
+          "Fencekeep (Multi-service FalkorDB, FastAPI & Caddy/Web stack)",
           "AssessOps microservices",
           "FinOps GraphRAG",
           "MarketMind",
           "MLOps Blueprint",
+        ],
+      },
+      {
+        name: "Caddy, Nginx & Vercel",
+        usedIn: [
+          "Fencekeep (Caddy 2.10 auto-HTTPS, unbuffered SSE & Vercel /api rewrites)",
+          "FinOps GraphRAG (Nginx reverse proxy)",
         ],
       },
       {
@@ -337,7 +385,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "AWS (EC2, S3, Lambda, ECR)",
         usedIn: [
-          "Fencekeep (EC2 t3.small + S3 + SSM)",
+          "Fencekeep (EC2 t3.small, private S3 release bucket & zero-SSH SSM rollout)",
           "MLOps Production Blueprint",
           "FinOps GraphRAG",
           "MarketMind",
@@ -346,7 +394,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "FalkorDB & Cypher",
         usedIn: [
-          "Fencekeep (Multi-tenant knowledge graphs, vector & fulltext indexes, graph algorithms)",
+          "Fencekeep (Multi-tenant graphs, vector & full-text indexes, betweenness & labelPropagation)",
         ],
       },
       {
