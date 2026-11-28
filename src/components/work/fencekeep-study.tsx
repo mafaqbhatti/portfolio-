@@ -72,6 +72,10 @@ export function FencekeepStudy() {
               label: "GitHub Repository",
               href: "https://github.com/mafaqbhatti/Fencekeep",
             },
+            {
+              label: "Live Demo (Web UI)",
+              href: "https://fencekeep.vercel.app/",
+            },
           ]}
         />
       </Section>
@@ -701,6 +705,19 @@ export function FencekeepStudy() {
             </span>
           </div>
         </div>
+        <p className="text-sm text-text-muted">
+          Live demo is accessible at{" "}
+          <a
+            href="https://fencekeep.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text hover:text-accent underline font-mono text-xs inline-flex items-center gap-1"
+          >
+            <span>https://fencekeep.vercel.app/</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+          .
+        </p>
       </Section>
 
       {/* 8. What Failed & Next Steps */}
@@ -777,10 +794,6 @@ export function FencekeepStudy() {
                 existing GitHub sync (currently imported via{" "}
                 <code>fencekeep workspace import</code>).
               </li>
-              <li>
-                Publish the live hosted demo endpoint once production hosting is
-                finalized.
-              </li>
             </ul>
           </div>
         </div>
@@ -798,6 +811,18 @@ export function FencekeepStudy() {
               className="inline-flex items-center gap-1.5 text-text hover:text-accent underline underline-offset-2 transition-colors duration-150"
             >
               <span>https://github.com/mafaqbhatti/Fencekeep</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-text-muted min-w-[140px]">Live Demo:</span>
+            <a
+              href="https://fencekeep.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-text hover:text-accent underline underline-offset-2 transition-colors duration-150"
+            >
+              <span>https://fencekeep.vercel.app/</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

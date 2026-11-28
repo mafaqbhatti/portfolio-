@@ -67,6 +67,7 @@ export const flagshipProjects: FlagshipProject[] = [
       "Exposed 19 graph tools (including 16 read-only MCP tools), 4 engineering workflows (Change Impact, Incident Memory, Decision Guard, Handoff Plan), OKF wiki export, and approval-gated GitHub actions.",
     ],
     repoUrl: "https://github.com/mafaqbhatti/Fencekeep",
+    demoUrl: "https://fencekeep.vercel.app/",
     markers: [],
   },
   {
