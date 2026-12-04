@@ -7,15 +7,15 @@ type Palette = {
   edge: string;
   focus: string;
   hub: string;
+  light: boolean;
 };
 
 type GraphNode = {
   cluster: number;
   x: number;
   y: number;
-  z: number;
   size: number;
-  phase: number;
+  alpha: number;
 };
 
 type GraphEdge = {
@@ -23,52 +23,66 @@ type GraphEdge = {
   b: number;
 };
 
-type Cluster = {
+type ClusterDef = {
   label: string;
   cx: number;
   cy: number;
-  radius: number;
-  phase: number;
+  rx: number;
+  ry: number;
+  count: number;
+  seed: number;
 };
 
-type Projected = {
+type PointerState = {
   x: number;
   y: number;
-  z: number;
-  r: number;
-  alpha: number;
+  active: boolean;
 };
 
-type Pointer = {
+type Hub = {
   x: number;
   y: number;
-  tx: number;
-  ty: number;
 };
 
 const TAU = Math.PI * 2;
 
-const CLUSTERS: Cluster[] = [
-  { label: "agents", cx: 0.235, cy: 0.265, radius: 0.16, phase: 0 },
-  { label: "retrieval", cx: 0.765, cy: 0.25, radius: 0.155, phase: 1.6 },
-  { label: "fine-tuning", cx: 0.24, cy: 0.735, radius: 0.16, phase: 3 },
-  { label: "evaluation", cx: 0.77, cy: 0.72, radius: 0.155, phase: 4.4 },
-];
-
-const FOCUS_NODES: GraphNode[] = [
-  { cluster: -1, x: 0, y: 0, z: 0, size: 5.2, phase: 0 },
-  ...Array.from({ length: 6 }, (_, index) => {
-    const angle = (index / 6) * TAU + 0.35;
-    const distance = 0.8 + (index % 2) * 0.28;
-    return {
-      cluster: -1,
-      x: Math.cos(angle) * distance,
-      y: Math.sin(angle) * distance * 0.82,
-      z: Math.sin(angle * 1.7) * 0.55,
-      size: 1.9 + (index % 3) * 0.32,
-      phase: index * 1.1,
-    };
-  }),
+const CLUSTERS: ClusterDef[] = [
+  {
+    label: "agents",
+    cx: 0.17,
+    cy: 0.27,
+    rx: 0.13,
+    ry: 0.17,
+    count: 13,
+    seed: 11,
+  },
+  {
+    label: "retrieval",
+    cx: 0.69,
+    cy: 0.22,
+    rx: 0.22,
+    ry: 0.16,
+    count: 15,
+    seed: 23,
+  },
+  {
+    label: "fine-tuning",
+    cx: 0.3,
+    cy: 0.73,
+    rx: 0.21,
+    ry: 0.16,
+    count: 15,
+    seed: 37,
+  },
+  {
+    label: "evaluation",
+    cx: 0.71,
+    cy: 0.74,
+    rx: 0.2,
+    ry: 0.19,
+    count: 15,
+    seed: 53,
+  },
 ];
 
 function mulberry32(seed: number) {
@@ -83,12 +97,14 @@ function mulberry32(seed: number) {
   };
 }
 
-function buildBaseGraph() {
+function buildGraph() {
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];
   const edgeKeys = new Set<string>();
+  const clusterIndices: number[][] = [];
 
   const addEdge = (a: number, b: number) => {
+    if (a === b) return;
     const key = a < b ? `${a}:${b}` : `${b}:${a}`;
     if (edgeKeys.has(key)) return;
     edgeKeys.add(key);
@@ -96,44 +112,68 @@ function buildBaseGraph() {
   };
 
   for (let clusterIndex = 0; clusterIndex < CLUSTERS.length; clusterIndex++) {
-    const random = mulberry32(9173 + clusterIndex * 131);
-    const count = 10 + Math.floor(random() * 3);
-    const start = nodes.length;
+    const cluster = CLUSTERS[clusterIndex];
+    const random = mulberry32(4200 + cluster.seed * 97);
+    const indices: number[] = [];
+    let attempts = 0;
 
-    for (let index = 0; index < count; index++) {
-      const theta = random() * TAU;
-      const phi = Math.acos(2 * random() - 1);
-      const distance = Math.cbrt(random()) * 0.88 + 0.12;
+    while (indices.length < cluster.count && attempts < 2500) {
+      attempts++;
+      const angle = random() * TAU;
+      const radius = Math.sqrt(random());
+      const distortion = 1 + Math.sin(angle * 3 + cluster.seed) * 0.08;
+      const x = cluster.cx + Math.cos(angle) * radius * cluster.rx * distortion;
+      const y =
+        cluster.cy + Math.sin(angle) * radius * cluster.ry * (2 - distortion);
 
+      if (x < 0.03 || x > 0.97 || y < 0.05 || y > 0.95) continue;
+
+      const tooClose = indices.some((other) => {
+        const dx = nodes[other].x - x;
+        const dy = nodes[other].y - y;
+        return dx * dx + dy * dy < 0.032 * 0.032;
+      });
+      if (tooClose) continue;
+
+      const index = nodes.length;
       nodes.push({
         cluster: clusterIndex,
-        x: distance * Math.sin(phi) * Math.cos(theta),
-        y: distance * Math.sin(phi) * Math.sin(theta) * 0.82,
-        z: distance * Math.cos(phi) * 0.9,
-        size: 1.35 + random() * 1.5,
-        phase: random() * TAU,
+        x,
+        y,
+        size: 1.8 + random() * 1.15,
+        alpha: 0.38 + random() * 0.24,
       });
+      indices.push(index);
     }
 
-    for (let index = start; index < nodes.length; index++) {
-      const distances: { index: number; distance: number }[] = [];
+    clusterIndices.push(indices);
+  }
 
-      for (let other = start; other < nodes.length; other++) {
-        if (other === index) continue;
-        const dx = nodes[index].x - nodes[other].x;
-        const dy = nodes[index].y - nodes[other].y;
-        const dz = nodes[index].z - nodes[other].z;
-        distances.push({
-          index: other,
-          distance: dx * dx + dy * dy + dz * dz,
-        });
+  for (let clusterIndex = 0; clusterIndex < CLUSTERS.length; clusterIndex++) {
+    const indices = clusterIndices[clusterIndex] ?? [];
+    const random = mulberry32(9000 + CLUSTERS[clusterIndex].seed * 53);
+
+    for (let index = 0; index < indices.length; index++) {
+      const nodeIndex = indices[index];
+      const distances = indices
+        .filter((other) => other !== nodeIndex)
+        .map((other) => {
+          const dx = nodes[nodeIndex].x - nodes[other].x;
+          const dy = nodes[nodeIndex].y - nodes[other].y;
+          return { other, distance: dx * dx + dy * dy };
+        })
+        .sort((a, b) => a.distance - b.distance);
+
+      const linkCount = nodeIndex % 3 === 0 ? 3 : 2;
+      for (let link = 0; link < Math.min(linkCount, distances.length); link++) {
+        const target = distances[link];
+        if (target) addEdge(nodeIndex, target.other);
       }
 
-      distances.sort((a, b) => a.distance - b.distance);
-      const linkCount = index % 2 === 0 ? 2 : 1;
-      for (let link = 0; link < linkCount; link++) {
-        const target = distances[link];
-        if (target) addEdge(index, target.index);
+      if (distances.length > 4 && random() < 0.16) {
+        const extra =
+          distances[3 + Math.floor(random() * (distances.length - 3))];
+        if (extra) addEdge(nodeIndex, extra.other);
       }
     }
   }
@@ -141,13 +181,9 @@ function buildBaseGraph() {
   return { nodes, edges };
 }
 
-const BASE_GRAPH = buildBaseGraph();
-const NODES = BASE_GRAPH.nodes;
-const EDGES = BASE_GRAPH.edges;
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
-}
+const GRAPH = buildGraph();
+const NODES = GRAPH.nodes;
+const EDGES = GRAPH.edges;
 
 function readPalette(): Palette {
   if (typeof window === "undefined") {
@@ -156,246 +192,166 @@ function readPalette(): Palette {
       edge: "#5A677A",
       focus: "#00D2B4",
       hub: "#FF5C35",
+      light: false,
     };
   }
 
-  const styles = window.getComputedStyle(document.documentElement);
+  const root = document.documentElement;
+  const styles = window.getComputedStyle(root);
   const read = (name: string, fallback: string) =>
     styles.getPropertyValue(name).trim() || fallback;
+  const light = root.classList.contains("light");
 
   return {
     node: read("--text-muted", "#8F9CAE"),
-    edge: read("--text-faint", "#5A677A"),
+    edge: light
+      ? read("--text-muted", "#475569")
+      : read("--text-faint", "#5A677A"),
     focus: read("--telemetry-cyan", "#00D2B4"),
     hub: read("--chart-3", "#FF5C35"),
+    light,
   };
 }
 
-function rotate(
-  x: number,
-  y: number,
-  z: number,
-  rotationX: number,
-  rotationY: number
-) {
-  const cosY = Math.cos(rotationY);
-  const sinY = Math.sin(rotationY);
-  const x1 = x * cosY + z * sinY;
-  const z1 = -x * sinY + z * cosY;
-
-  const cosX = Math.cos(rotationX);
-  const sinX = Math.sin(rotationX);
-  const y1 = y * cosX - z1 * sinX;
-  const z2 = y * sinX + z1 * cosX;
-
-  return { x: x1, y: y1, z: z2 };
-}
-
-function projectBaseNode(
-  node: GraphNode,
-  time: number,
-  pointer: Pointer,
-  width: number,
-  height: number,
-  minDimension: number
-): Projected {
-  const cluster = CLUSTERS[node.cluster];
-  const wobble = Math.sin(time * 0.16 + cluster.phase) * 0.32;
-  const rotationY = time * 0.09 + cluster.phase + wobble;
-  const rotationX = Math.cos(time * 0.11 + cluster.phase * 1.3) * 0.28;
-  const rotated = rotate(node.x, node.y, node.z, rotationX, rotationY);
-
-  const bob = Math.sin(time * 0.55 + node.phase) * 0.04;
-  const perspective = 1 / (1 - rotated.z * 0.34);
-  const centerX =
-    cluster.cx * width + Math.sin(time * 0.21 + cluster.phase) * 6;
-  const centerY =
-    cluster.cy * height + Math.cos(time * 0.17 + cluster.phase) * 5;
-  const spread = cluster.radius * minDimension;
-
-  return {
-    x:
-      centerX +
-      (rotated.x + bob) * spread * perspective +
-      pointer.x * (4 + perspective * 5),
-    y:
-      centerY +
-      rotated.y * spread * perspective +
-      pointer.y * (3 + perspective * 4),
-    z: rotated.z,
-    r: Math.max(0.8, node.size * (0.65 + perspective * 0.5)),
-    alpha: clamp(0.2 + ((rotated.z + 1) / 2) * 0.6, 0.14, 0.82),
-  };
-}
-
-function projectFocusNode(
-  node: GraphNode,
-  time: number,
-  pointer: Pointer,
-  width: number,
-  height: number,
-  minDimension: number
-): Projected {
-  const rotationY = time * 0.32 + 0.5;
-  const rotationX = Math.sin(time * 0.22) * 0.38 + 0.2;
-  const rotated = rotate(node.x, node.y, node.z, rotationX, rotationY);
-  const perspective = 1 / (1 - rotated.z * 0.4);
-  const spread = minDimension * 0.115;
-  const centerX = width * 0.505;
-  const centerY = height * 0.605;
-
-  return {
-    x: centerX + rotated.x * spread * perspective + pointer.x * 3,
-    y: centerY + rotated.y * spread * perspective + pointer.y * 2,
-    z: rotated.z,
-    r: Math.max(1, node.size * (0.8 + perspective * 0.35)),
-    alpha: 0.45 + ((rotated.z + 1) / 2) * 0.5,
-  };
-}
-
-function renderGraph(
+function drawGraph(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  time: number,
-  pointer: Pointer,
   palette: Palette,
-  animateMotion: boolean
+  hub: Hub
 ) {
   ctx.clearRect(0, 0, width, height);
   if (width === 0 || height === 0) return;
 
-  const minDimension = Math.min(width, height);
-  const projected = NODES.map((node) =>
-    projectBaseNode(node, time, pointer, width, height, minDimension)
-  );
+  const hubX = hub.x * width;
+  const hubY = hub.y * height;
 
   ctx.lineCap = "round";
   ctx.strokeStyle = palette.edge;
+  ctx.lineWidth = palette.light ? 0.85 : 0.9;
+  ctx.globalAlpha = palette.light ? 0.3 : 0.34;
 
   for (const edge of EDGES) {
-    const a = projected[edge.a];
-    const b = projected[edge.b];
+    const a = NODES[edge.a];
+    const b = NODES[edge.b];
     if (!a || !b) continue;
-
-    const depth = clamp(((a.z + b.z) / 2 + 1) / 2, 0, 1);
-    ctx.globalAlpha = 0.09 + depth * 0.2;
-    ctx.lineWidth = 0.7 + depth * 0.55;
     ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
+    ctx.moveTo(a.x * width, a.y * height);
+    ctx.lineTo(b.x * width, b.y * height);
     ctx.stroke();
   }
-
-  const orderedNodes = projected
-    .map((_, index) => index)
-    .sort((a, b) => projected[a].z - projected[b].z);
 
   ctx.fillStyle = palette.node;
-  for (const index of orderedNodes) {
-    const node = projected[index];
-    ctx.globalAlpha = node.alpha;
+  for (const node of NODES) {
+    ctx.globalAlpha = palette.light ? node.alpha + 0.06 : node.alpha;
     ctx.beginPath();
-    ctx.arc(node.x, node.y, node.r, 0, TAU);
+    ctx.arc(node.x * width, node.y * height, node.size, 0, TAU);
     ctx.fill();
   }
 
-  const focus = FOCUS_NODES.map((node) =>
-    projectFocusNode(node, time, pointer, width, height, minDimension)
-  );
-  const hub = focus[0];
-  if (!hub) return;
+  const ranked = NODES.map((node, index) => {
+    const dx = node.x * width - hubX;
+    const dy = node.y * height - hubY;
+    return { index, distance: Math.hypot(dx, dy) };
+  }).sort((a, b) => a.distance - b.distance);
 
-  ctx.strokeStyle = palette.focus;
-  ctx.lineWidth = 0.8;
-  ctx.globalAlpha = 0.18;
-  for (let index = 1; index < focus.length; index++) {
-    const next = index === focus.length - 1 ? 1 : index + 1;
-    const a = focus[index];
-    const b = focus[next];
-    if (!a || !b) continue;
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.stroke();
-  }
+  const selected = ranked.slice(0, 5);
+  const farthest = selected[selected.length - 1]?.distance ?? 1;
 
+  ctx.globalAlpha = 0.82;
   ctx.strokeStyle = palette.hub;
   ctx.shadowColor = palette.hub;
-  ctx.shadowBlur = 6;
-  ctx.globalAlpha = 0.5;
-  ctx.lineWidth = 1.1;
-  for (let index = 1; index < focus.length; index++) {
-    const node = focus[index];
+  ctx.shadowBlur = 5;
+  ctx.lineWidth = 1.25;
+
+  for (const item of selected) {
+    const node = NODES[item.index];
     if (!node) continue;
     ctx.beginPath();
-    ctx.moveTo(hub.x, hub.y);
-    ctx.lineTo(node.x, node.y);
+    ctx.moveTo(hubX, hubY);
+    ctx.lineTo(node.x * width, node.y * height);
     ctx.stroke();
   }
 
-  if (animateMotion) {
-    ctx.fillStyle = palette.focus;
-    ctx.shadowColor = palette.focus;
-    ctx.shadowBlur = 8;
-    for (let index = 1; index < focus.length; index++) {
-      const node = focus[index];
-      if (!node) continue;
-      const progress = (time * 0.45 + index * 0.19) % 1;
-      ctx.globalAlpha = 0.15 + (1 - progress) * 0.85;
-      ctx.beginPath();
-      ctx.arc(
-        hub.x + (node.x - hub.x) * progress,
-        hub.y + (node.y - hub.y) * progress,
-        1.5,
-        0,
-        TAU
-      );
-      ctx.fill();
-    }
-  }
+  selected.forEach((item, rank) => {
+    const node = NODES[item.index];
+    if (!node) return;
 
-  ctx.shadowColor = palette.focus;
-  ctx.shadowBlur = 10;
-  ctx.fillStyle = palette.focus;
-  for (let index = 1; index < focus.length; index++) {
-    const node = focus[index];
-    if (!node) continue;
-    ctx.globalAlpha = clamp(node.alpha + 0.15, 0, 1);
+    const x = node.x * width;
+    const y = node.y * height;
+    const proximity = 1 - Math.min(1, item.distance / (farthest + 1));
+    const halo = 9 + proximity * 7;
+
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = palette.focus;
+    ctx.globalAlpha = 0.09;
     ctx.beginPath();
-    ctx.arc(node.x, node.y, node.r, 0, TAU);
+    ctx.arc(x, y, halo, 0, TAU);
     ctx.fill();
 
+    ctx.globalAlpha = 0.32;
+    ctx.strokeStyle = palette.focus;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(x, y, halo, 0, TAU);
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.96;
+    ctx.shadowColor = palette.focus;
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = palette.focus;
+    ctx.beginPath();
+    ctx.arc(x, y, 3.2 + (1 - rank / selected.length) * 0.9, 0, TAU);
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
     ctx.globalAlpha = 0.85;
     ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
     ctx.beginPath();
-    ctx.arc(node.x, node.y, Math.max(0.5, node.r * 0.38), 0, TAU);
+    ctx.arc(x, y, 1.05, 0, TAU);
     ctx.fill();
-    ctx.fillStyle = palette.focus;
-  }
-
-  ctx.shadowColor = palette.hub;
-  ctx.shadowBlur = 16;
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = palette.hub;
-  ctx.beginPath();
-  ctx.arc(hub.x, hub.y, hub.r, 0, TAU);
-  ctx.fill();
+  });
 
   ctx.shadowBlur = 0;
-  ctx.globalAlpha = 0.2;
+  ctx.fillStyle = palette.hub;
+  ctx.globalAlpha = 0.12;
+  ctx.beginPath();
+  ctx.arc(hubX, hubY, 19, 0, TAU);
+  ctx.fill();
+
+  ctx.globalAlpha = 0.22;
   ctx.strokeStyle = palette.hub;
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.arc(hub.x, hub.y, hub.r + 5, 0, TAU);
+  ctx.arc(hubX, hubY, 13, 0, TAU);
   ctx.stroke();
+
+  ctx.globalAlpha = 1;
+  ctx.shadowColor = palette.hub;
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = palette.hub;
+  ctx.beginPath();
+  ctx.arc(hubX, hubY, 5, 0, TAU);
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 0.9;
+  ctx.fillStyle = "rgba(255, 236, 224, 0.9)";
+  ctx.beginPath();
+  ctx.arc(hubX, hubY, 1.6, 0, TAU);
+  ctx.fill();
 
   ctx.globalAlpha = 1;
 }
 
 export function HeroGraph() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pointerRef = useRef<Pointer>({ x: 0, y: 0, tx: 0, ty: 0 });
+  const pointerRef = useRef<PointerState>({
+    x: 0.5,
+    y: 0.52,
+    active: false,
+  });
+  const hubRef = useRef<Hub>({ x: 0.5, y: 0.52 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -404,6 +360,7 @@ export function HeroGraph() {
     if (!ctx) return;
 
     const pointer = pointerRef.current;
+    const hub = hubRef.current;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let palette = readPalette();
     let width = 0;
@@ -411,6 +368,7 @@ export function HeroGraph() {
     let frame: number | null = null;
     let running = false;
     let disposed = false;
+    let lastFrame = performance.now();
     const startedAt = performance.now();
 
     const sizeCanvas = () => {
@@ -423,33 +381,43 @@ export function HeroGraph() {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
 
-    const render = (elapsed: number) => {
-      renderGraph(
-        ctx,
-        width,
-        height,
-        elapsed,
-        pointer,
-        palette,
-        !reduceMotion.matches
-      );
+    const render = () => {
+      drawGraph(ctx, width, height, palette, hub);
     };
 
     const animate = (now: number) => {
       if (disposed) return;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
-      render((now - startedAt) / 1000);
+      const elapsed = (now - startedAt) / 1000;
+      const delta = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+      lastFrame = now;
+
+      let targetX: number;
+      let targetY: number;
+
+      if (pointer.active) {
+        targetX = pointer.x;
+        targetY = pointer.y;
+      } else {
+        targetX = 0.5 + Math.sin(elapsed * 0.24) * 0.025;
+        targetY = 0.52 + Math.cos(elapsed * 0.19) * 0.03;
+      }
+
+      const ease = 1 - Math.exp(-delta * 7);
+      hub.x += (targetX - hub.x) * ease;
+      hub.y += (targetY - hub.y) * ease;
+
+      render();
       frame = window.requestAnimationFrame(animate);
     };
 
     const start = () => {
       if (running || disposed) return;
       if (reduceMotion.matches) {
-        render(2.4);
+        render();
         return;
       }
       running = true;
+      lastFrame = performance.now();
       frame = window.requestAnimationFrame(animate);
     };
 
@@ -462,34 +430,49 @@ export function HeroGraph() {
     };
 
     sizeCanvas();
-    render(2.4);
+    render();
     start();
 
     const onResize = () => {
       sizeCanvas();
-      if (reduceMotion.matches) render(2.4);
+      render();
+    };
+
+    const updatePointer = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = (event.clientX - rect.left) / rect.width;
+      pointer.y = (event.clientY - rect.top) / rect.height;
+      pointer.active = true;
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      pointer.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      updatePointer(event);
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      updatePointer(event);
     };
 
     const onPointerLeave = () => {
-      pointer.tx = 0;
-      pointer.ty = 0;
+      pointer.active = false;
+    };
+
+    const onPointerEnd = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      pointer.active = false;
     };
 
     const onThemeChange = () => {
       palette = readPalette();
-      if (reduceMotion.matches) render(2.4);
+      if (reduceMotion.matches) render();
     };
 
     const onMotionChange = () => {
       stop();
       if (reduceMotion.matches) {
-        render(2.4);
+        hub.x = 0.5;
+        hub.y = 0.52;
+        render();
       } else {
         start();
       }
@@ -525,7 +508,10 @@ export function HeroGraph() {
     intersectionObserver?.observe(canvas);
 
     canvas.addEventListener("pointermove", onPointerMove);
+    canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointerleave", onPointerLeave);
+    canvas.addEventListener("pointerup", onPointerEnd);
+    canvas.addEventListener("pointercancel", onPointerEnd);
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibilityChange);
     reduceMotion.addEventListener("change", onMotionChange);
@@ -537,7 +523,10 @@ export function HeroGraph() {
       themeObserver.disconnect();
       intersectionObserver?.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvas.removeEventListener("pointerup", onPointerEnd);
+      canvas.removeEventListener("pointercancel", onPointerEnd);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reduceMotion.removeEventListener("change", onMotionChange);
@@ -549,30 +538,30 @@ export function HeroGraph() {
       <div className="relative aspect-[6/5] w-full min-w-0 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-100"
           style={{
             backgroundImage:
-              "radial-gradient(55% 55% at 51% 61%, var(--accent-subtle), transparent 72%)",
+              "radial-gradient(42% 48% at 34% 49%, color-mix(in srgb, var(--chart-3) 14%, transparent), transparent 72%), radial-gradient(46% 52% at 66% 55%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 74%)",
           }}
         />
 
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label="Animated three-dimensional network graph with four node clusters labelled agents, retrieval, fine-tuning, and evaluation, plus a highlighted retrieval subgraph connected to a central hub."
-          className="absolute inset-0 block h-full w-full max-w-full"
+          aria-label="Interactive network graph of four systems clusters: agents, retrieval, fine-tuning, and evaluation. An orange query hub follows the cursor and highlights the five nearest nodes in cyan."
+          className="absolute inset-0 block h-full w-full max-w-full touch-pan-y"
         />
 
-        <span className="pointer-events-none absolute left-[7%] top-[1%] font-mono text-[10px] text-text-faint sm:text-[11px]">
+        <span className="pointer-events-none absolute left-[8%] top-[2%] font-mono text-[10px] text-text-faint sm:text-[11px]">
           agents
         </span>
-        <span className="pointer-events-none absolute right-[7%] top-0 font-mono text-[10px] text-text-faint sm:text-[11px]">
+        <span className="pointer-events-none absolute left-[66%] top-[2%] font-mono text-[10px] text-text-faint sm:text-[11px]">
           retrieval
         </span>
-        <span className="pointer-events-none absolute bottom-[5%] left-[5%] font-mono text-[10px] text-text-faint sm:text-[11px]">
+        <span className="pointer-events-none absolute bottom-[6%] left-[14%] font-mono text-[10px] text-text-faint sm:text-[11px]">
           fine-tuning
         </span>
-        <span className="pointer-events-none absolute bottom-[4%] right-[6%] font-mono text-[10px] text-text-faint sm:text-[11px]">
+        <span className="pointer-events-none absolute bottom-[6%] left-[66%] font-mono text-[10px] text-text-faint sm:text-[11px]">
           evaluation
         </span>
       </div>
