@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown, Download, Mail } from "lucide-react";
 import { identity } from "@/content/profile";
-import { SystemsTelemetryCard } from "@/components/ui/systems-telemetry-card";
+import { HeroGraph } from "@/components/ui/hero-graph";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { ProofStrip } from "@/components/ui/proof-strip";
 import { SelectedWork } from "@/components/work/selected-work";
 import { ExperienceSection } from "@/components/experience/experience-section";
@@ -15,50 +16,93 @@ export default function Home() {
       {/* 1. HERO SECTION (12-Column Swiss Grid) */}
       <section
         aria-label="Introduction and positioning"
-        className="max-w-[1120px] mx-auto px-6 pt-16 pb-20 sm:pt-24 sm:pb-28"
+        className="max-w-[1120px] mx-auto px-6 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-          {/* Left Column (Desktop 7 cols) */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <div className="mb-6 font-mono text-xs text-text-muted">
-              <span>{identity.location}</span>
-              <span className="mx-2 text-text-faint">/</span>
-              <span>AI/ML Engineering</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column (Desktop 6 cols) */}
+          <div className="lg:col-span-6 flex flex-col items-start">
+            <div className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em] text-accent dark:text-cyan sm:text-[11px]">
+              <span>{identity.role}</span>
+              <span aria-hidden="true" className="text-text-faint">
+                ·
+              </span>
+              <span>GenAI &amp; ML</span>
+              <span aria-hidden="true" className="text-text-faint">
+                ·
+              </span>
+              <span>ElevenSoftwares</span>
             </div>
 
             <h1 className="font-hero text-text text-balance">
-              I build LLM systems that hold up in production, and measure
-              whether they do.
+              {identity.displayName}
             </h1>
 
-            <p className="mt-6 text-text-muted text-base sm:text-lg leading-relaxed max-w-[56ch]">
-              {identity.role} in {identity.location}. Agentic systems, GraphRAG,
-              and the MLOps around them. {identity.openTo}.
+            <p className="mt-6 max-w-[48ch] text-[15px] leading-relaxed text-text-muted sm:text-base">
+              I build production LLM systems — GraphRAG retrieval, multi-agent
+              architectures, and the evaluation harnesses that keep them honest
+              once real users depend on them.
             </p>
 
-            {/* Dual Structured CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4 font-mono text-xs">
+            <p className="mt-5 font-mono text-sm text-accent dark:text-cyan">
+              maximize P(useful | production)
+            </p>
+
+            {/* Structured CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs">
               <Link
                 href="#work"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded font-medium bg-accent text-accent-ink hover:opacity-95 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
+                className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-5 py-3 rounded font-medium bg-accent text-accent-ink hover:opacity-95 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
               >
-                <span>See case studies</span>
-                <ArrowDown className="w-3.5 h-3.5" />
+                <span>See the work</span>
+                <ArrowDown className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-y-0.5" />
               </Link>
 
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded border hairline-border text-text hover:border-text-muted hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-4 py-3 rounded border hairline-border bg-surface text-text hover:border-text-muted hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <FileText className="w-3.5 h-3.5 text-text-muted" />
+                <Download className="w-3.5 h-3.5 text-text-muted" />
                 <span>Résumé</span>
               </Link>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={identity.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  title="GitHub"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded border hairline-border bg-surface text-text-muted hover:border-text-muted hover:text-text transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                </a>
+
+                <a
+                  href={identity.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  title="LinkedIn"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded border hairline-border bg-surface text-text-muted hover:border-text-muted hover:text-text transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <LinkedinIcon className="h-4 w-4" />
+                </a>
+
+                <a
+                  href={`mailto:${identity.email}`}
+                  aria-label="Send an email"
+                  title="Email"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded border hairline-border bg-surface text-text-muted hover:border-text-muted hover:text-text transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Right Column (Desktop 5 cols): Architectural Systems Telemetry Card */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end w-full">
-            <SystemsTelemetryCard />
+          {/* Right Column (Desktop 6 cols): Animated network graph */}
+          <div className="lg:col-span-6 flex w-full min-w-0 justify-center lg:justify-end">
+            <HeroGraph />
           </div>
         </div>
       </section>
