@@ -398,11 +398,12 @@ export function HeroGraph() {
         targetX = pointer.x;
         targetY = pointer.y;
       } else {
-        targetX = 0.5 + Math.sin(elapsed * 0.24) * 0.025;
-        targetY = 0.52 + Math.cos(elapsed * 0.19) * 0.03;
+        targetX = 0.5 + Math.sin(elapsed * 0.45) * 0.034;
+        targetY = 0.52 + Math.cos(elapsed * 0.36) * 0.04;
       }
 
-      const ease = 1 - Math.exp(-delta * 7);
+      const followSpeed = pointer.active ? 55 : 10;
+      const ease = 1 - Math.exp(-delta * followSpeed);
       hub.x += (targetX - hub.x) * ease;
       hub.y += (targetY - hub.y) * ease;
 
