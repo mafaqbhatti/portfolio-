@@ -4,7 +4,7 @@ export function FloodPipelineDiagram() {
   return (
     <figure className="my-8 border hairline-border rounded bg-surface p-4 sm:p-6">
       <div className="flex items-center justify-between pb-3 mb-4 border-b hairline-b font-mono text-[11px] text-text-muted">
-        <span className="font-semibold text-text">Pipeline Architecture</span>
+        <span className="font-semibold text-text">LittleLife ML Core</span>
         <span className="text-text-faint">PyTorch · Spatiotemporal Fusion</span>
       </div>
 
@@ -13,7 +13,7 @@ export function FloodPipelineDiagram() {
           viewBox="0 0 640 320"
           className="w-full h-full"
           role="img"
-          aria-label="Multi-sensor flood forecasting architecture: Multi-modal satellite inputs feed into a ResNet18 spatial feature extractor, followed by a ConvLSTM temporal encoder, and a U-Net decoder producing pixel-level probability maps with Monte Carlo Dropout uncertainty."
+          aria-label="LittleLife ML core architecture: Multi-modal satellite inputs feed into a ResNet18 spatial feature extractor, followed by a ConvLSTM temporal encoder, and a U-Net decoder producing pixel-level probability maps with Monte Carlo Dropout uncertainty."
         >
           {/* Group 1: Inputs */}
           <g>

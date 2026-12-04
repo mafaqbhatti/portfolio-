@@ -105,7 +105,7 @@ export const proofMetrics: ProofMetric[] = [
     value: "84.5%",
     unit: "Recall",
     label: "Held-Out Inundation Recall",
-    source: "Flood Forecasting",
+    source: "LittleLife",
     badge: "19,964 Samples",
     description:
       "Disaster-critical sensitivity prioritizing zero-miss flood detection across 19,964 held-out samples (Recall: 0.8435 / 84.5%, IoU: 0.6496, Dice: 0.7876).",
@@ -139,7 +139,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Python",
         usedIn: [
-          "Flood Forecasting",
+          "LittleLife",
           "Fencekeep",
           "FinOps GraphRAG",
           "MarketMind",
@@ -177,7 +177,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "PyTorch",
         usedIn: [
-          "Flood Forecasting (ConvLSTM + U-Net)",
+          "LittleLife (ConvLSTM + U-Net)",
           "NeRF Turntable (Volumetric Rendering)",
         ],
       },
@@ -229,6 +229,7 @@ export const stackCategories: StackCategory[] = [
           "MarketMind",
           "ATS Resume Compiler",
           "FinOps GraphRAG",
+          "LittleLife (bilingual rescue chat)",
           "AgenticHire",
         ],
       },
@@ -260,6 +261,7 @@ export const stackCategories: StackCategory[] = [
           "ElevenSoftwares production microservices",
           "Fencekeep (REST + SSE API & lifespan graph store)",
           "FinOps GraphRAG",
+          "LittleLife (agentic orchestrator API)",
           "AgenticHire",
           "ATS Resume Compiler",
         ],
@@ -402,6 +404,7 @@ export const stackCategories: StackCategory[] = [
         usedIn: [
           "AssessOps (MongoDB document persistence)",
           "PostgreSQL structured relational storage",
+          "LittleLife (PostGIS hazard state & decision audit)",
         ],
       },
       {

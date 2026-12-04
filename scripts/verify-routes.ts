@@ -12,7 +12,7 @@ const ROUTES_TO_TEST: RouteCheck[] = [
   {
     path: "/work/flood-forecasting",
     expectedStatus: 200,
-    description: "Flagship Case Study 1",
+    description: "Flagship Case Study 1 (LittleLife)",
   },
   {
     path: "/work/fencekeep",

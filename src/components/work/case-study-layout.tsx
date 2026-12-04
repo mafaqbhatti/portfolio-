@@ -6,14 +6,20 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { FlagshipProject } from "@/content/types";
 import { TodoMarker } from "@/components/ui/todo-marker";
 
+export interface CaseStudyTocSection {
+  id: string;
+  label: string;
+}
+
 interface CaseStudyLayoutProps {
   project: FlagshipProject;
   prevProject?: FlagshipProject;
   nextProject?: FlagshipProject;
   children: React.ReactNode;
+  tocSections?: CaseStudyTocSection[];
 }
 
-const TOC_SECTIONS = [
+const DEFAULT_TOC_SECTIONS: CaseStudyTocSection[] = [
   { id: "summary", label: "01. Summary & Facts" },
   { id: "problem", label: "02. Problem & Constraints" },
   { id: "architecture", label: "03. Architecture" },
@@ -30,13 +36,15 @@ export function CaseStudyLayout({
   prevProject,
   nextProject,
   children,
+  tocSections,
 }: CaseStudyLayoutProps) {
   const [activeSection, setActiveSection] = useState<string>("summary");
+  const sections = tocSections ?? DEFAULT_TOC_SECTIONS;
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPos = window.scrollY + 120;
-      for (const section of TOC_SECTIONS) {
+      for (const section of sections) {
         const el = document.getElementById(section.id);
         if (el) {
           const top = el.offsetTop;
@@ -51,7 +59,7 @@ export function CaseStudyLayout({
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [sections]);
 
   return (
     <div className="max-w-[1120px] mx-auto px-6 py-12 sm:py-16">
@@ -92,7 +100,7 @@ export function CaseStudyLayout({
               Table of Contents
             </div>
             <nav className="space-y-1 font-mono text-xs">
-              {TOC_SECTIONS.map((section) => (
+              {sections.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}

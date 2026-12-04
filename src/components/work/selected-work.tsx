@@ -16,19 +16,19 @@ export function SelectedWork() {
         return (
           <div className="w-full h-full p-4 flex flex-col justify-between bg-surface border border-border rounded shadow-xl">
             <div className="font-mono text-[10px] text-text-muted flex justify-between">
-              <span>SAR + SATELLITE FUSION</span>
+              <span>ML CORE + AGENTIC RESPONSE</span>
               <span className="text-cyan font-semibold">84.5% RECALL</span>
             </div>
             <div className="py-2">
               <div className="text-xs font-mono text-text font-bold mb-1">
-                ResNet18 + ConvLSTM + U-Net
+                ResNet18 + ConvLSTM + FastAPI
               </div>
               <div className="text-[11px] text-text-muted">
                 84.5% Recall · 0.65 IoU across 19,964 held-out samples
               </div>
             </div>
             <div className="font-mono text-[10px] text-text-faint">
-              PyTorch · Sentinel-1 · GPM · SMAP
+              PyTorch · Sentinel-1 · PostGIS · Gemini
             </div>
           </div>
         );

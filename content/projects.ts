@@ -4,12 +4,12 @@ export const flagshipProjects: FlagshipProject[] = [
   {
     slug: "flood-forecasting",
     index: "01",
-    title: "Flood Forecasting for Pakistan",
+    title: "LittleLife",
     headline:
-      "Pixel-level flood probability maps via multi-sensor satellite fusion",
+      "Flood Forecasting and Disaster Management System — a satellite ML core with an autonomous agentic response layer",
     outcome:
-      "0.8435 (84.5%) Recall and 0.6496 IoU on 19,964 held-out multi-sensor samples",
-    role: "Final-year project (owns all AI/ML components)",
+      "0.8435 (84.5%) Recall and 0.6496 IoU on 19,964 held-out multi-sensor samples, extended into a 60-second agentic flood-response loop",
+    role: "Final-year project · Lead AI/ML Engineer (ML core + agentic orchestrator)",
     year: "2026",
     timeframe: "2025 – 2026",
     stack: [
@@ -19,6 +19,11 @@ export const flagshipProjects: FlagshipProject[] = [
       "U-Net",
       "Monte Carlo Dropout",
       "Google Colab (Tesla T4)",
+      "FastAPI",
+      "PostgreSQL / PostGIS",
+      "Redis",
+      "Gemini 2.0 Flash",
+      "Twilio Voice",
     ],
     heroMetric: {
       value: "84.5%",
@@ -30,6 +35,7 @@ export const flagshipProjects: FlagshipProject[] = [
       "Designed and implemented an end-to-end multi-sensor deep learning pipeline to predict pixel-level flood extents across Pakistan.",
       "Fused Sentinel-1 Synthetic Aperture Radar (SAR), GPM precipitation, SMAP soil moisture, elevation, slope, and land cover into a temporal spatiotemporal model.",
       "Combined a ResNet18 spatial feature extractor with a ConvLSTM temporal encoder and U-Net decoder, estimating uncertainty via Monte Carlo Dropout.",
+      "Extended the model into LittleLife: a polyglot disaster-management system where a Python agentic orchestrator watches the shared PostGIS schema, scores district risk, and signals a Go operational core that owns alerts, voice IVR, escalation, and routing.",
     ],
     markers: [
       "TODO(owner): confirm these are the final numbers; baseline model and its scores; sample prediction maps; error analysis",
