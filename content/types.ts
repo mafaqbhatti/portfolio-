@@ -10,7 +10,6 @@ export interface Identity {
   linkedinUrl: string;
   linkedinHandle: string;
   resumePdfUrl: string;
-  resumePdfMarker?: string;
   domainMarker?: string;
 }
 

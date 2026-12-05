@@ -19,7 +19,6 @@ export const identity: Identity = {
   linkedinUrl: "https://www.linkedin.com/in/m-afaq-bhatti/",
   linkedinHandle: "linkedin.com/in/m-afaq-bhatti",
   resumePdfUrl: "/assets/Afaq_Bhatti_Resume.pdf",
-  resumePdfMarker: "TODO(owner): updated file",
   domainMarker: "TODO(owner): production custom domain",
 };
 

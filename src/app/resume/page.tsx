@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Download, Printer } from "lucide-react";
+import { ArrowLeft, Download, FileText } from "lucide-react";
 import {
   identity,
   education,
@@ -32,12 +32,16 @@ export default function ResumePage() {
           <span>Back to home</span>
         </Link>
 
-        <div className="flex items-center gap-3 font-mono text-xs">
-          <div className="hidden sm:inline-block">
-            <TodoMarker
-              label={identity.resumePdfMarker || "TODO(owner): updated file"}
-            />
-          </div>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <a
+            href={identity.resumePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded border hairline-border bg-surface text-text hover:border-text-muted hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <FileText className="w-3.5 h-3.5 text-text-muted" />
+            <span>View PDF</span>
+          </a>
 
           <a
             href={identity.resumePdfUrl}
