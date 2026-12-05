@@ -1,25 +1,20 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Download, FileText } from "lucide-react";
-import {
-  identity,
-  education,
-  experiences,
-  stackCategories,
-} from "@/content/profile";
-import { flagshipProjects } from "@/content/projects";
-import { TodoMarker } from "@/components/ui/todo-marker";
-import { ObfuscatedEmail } from "@/components/ui/obfuscated-email";
+import { identity } from "@/content/profile";
+import { resume } from "@/content/resume";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: `Web and PDF résumé for ${identity.fullName}, ${identity.role} based in ${identity.location}.`,
+  description: resume.summary,
   alternates: {
     canonical: "/resume",
   },
 };
 
 export default function ResumePage() {
+  const phoneHref = `tel:${resume.phone.replace(/[^0-9+]/g, "")}`;
+
   return (
     <div className="max-w-[840px] mx-auto px-6 py-12 sm:py-16">
       {/* Top Action Bar (Hidden on print) */}
@@ -58,45 +53,149 @@ export default function ResumePage() {
       <article className="border hairline-border rounded bg-surface p-8 sm:p-12 print:border-none print:p-0 print:bg-transparent space-y-10">
         {/* Document Header */}
         <header className="border-b hairline-b pb-8">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-            <h1 className="font-display text-3xl sm:text-4xl text-text font-bold tracking-tight">
-              {identity.fullName}
-            </h1>
-            <span className="font-mono text-sm text-accent font-medium">
-              {identity.role}
+          <h1 className="font-display text-3xl sm:text-4xl text-text font-bold tracking-tight">
+            {resume.name}
+          </h1>
+
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-text-muted">
+            <span>{resume.location}</span>
+            <span aria-hidden="true" className="text-text-faint">
+              |
             </span>
+            <a
+              href={phoneHref}
+              className="hover:text-text underline underline-offset-2"
+            >
+              {resume.phone}
+            </a>
+            <span aria-hidden="true" className="text-text-faint">
+              |
+            </span>
+            <a
+              href={`mailto:${resume.email}`}
+              className="hover:text-text underline underline-offset-2"
+            >
+              {resume.email}
+            </a>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-text-muted">
-            <span>{identity.location}</span>
-            <span>·</span>
-            <ObfuscatedEmail showCopyButton={false} />
-            <span>·</span>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-text-muted">
             <a
-              href={identity.githubUrl}
+              href={resume.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-text underline underline-offset-2"
             >
-              {identity.githubHandle}
+              Portfolio
             </a>
-            <span>·</span>
+            <span aria-hidden="true" className="text-text-faint">
+              |
+            </span>
             <a
-              href={identity.linkedinUrl}
+              href={resume.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-text underline underline-offset-2"
             >
               LinkedIn
             </a>
+            <span aria-hidden="true" className="text-text-faint">
+              |
+            </span>
+            <a
+              href={resume.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-text underline underline-offset-2"
+            >
+              GitHub
+            </a>
           </div>
-
-          <p className="mt-4 text-xs sm:text-sm text-text-muted leading-relaxed font-sans">
-            AI/ML Engineer focused on production LLM systems, GraphRAG retrieval
-            engines, and multi-agent systems with rigorous empirical validation.{" "}
-            {identity.openTo}.
-          </p>
         </header>
+
+        {/* Summary Section */}
+        <section aria-labelledby="resume-summary">
+          <h2
+            id="resume-summary"
+            className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-4"
+          >
+            Summary
+          </h2>
+
+          <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+            {resume.summary}
+          </p>
+        </section>
+
+        {/* Work Experience Section */}
+        <section aria-labelledby="resume-experience">
+          <h2
+            id="resume-experience"
+            className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-6"
+          >
+            Work Experience
+          </h2>
+
+          <div className="space-y-8">
+            {resume.experience.map((exp) => (
+              <div key={`${exp.role}-${exp.company}`} className="space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 font-mono text-xs">
+                  <span className="text-text font-semibold text-sm">
+                    {exp.role}
+                  </span>
+                  <span className="text-text-muted">{exp.period}</span>
+                </div>
+
+                <div className="font-mono text-xs text-text-muted">
+                  {exp.company} | {exp.location}
+                </div>
+
+                <ul className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed list-outside pl-4">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet} className="list-disc">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Projects Section */}
+        <section aria-labelledby="resume-projects">
+          <h2
+            id="resume-projects"
+            className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-6"
+          >
+            Projects
+          </h2>
+
+          <div className="space-y-6">
+            {resume.projects.map((project) => (
+              <div key={project.slug} className="space-y-1.5">
+                <Link
+                  href={`/work/${project.slug}`}
+                  className="text-text font-semibold text-sm hover:text-accent underline underline-offset-2"
+                >
+                  {project.title}
+                </Link>
+
+                <div className="font-mono text-[11px] text-text-faint">
+                  {project.stack.join(", ")}
+                </div>
+
+                <ul className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed list-outside pl-4">
+                  {project.bullets.map((bullet) => (
+                    <li key={bullet} className="list-disc">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Education Section */}
         <section aria-labelledby="resume-education">
@@ -108,126 +207,60 @@ export default function ResumePage() {
           </h2>
 
           <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between font-mono text-xs">
-              <span className="text-text font-semibold text-sm">
-                {education.institution}
-              </span>
-              <span className="text-text-muted">Islamabad, Pakistan</span>
+            <div className="text-text font-semibold text-sm">
+              {resume.education.institution}
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between text-xs sm:text-sm text-text">
-              <span>{education.degree}</span>
-              <span className="font-mono text-xs text-text-muted">
-                CGPA {education.cgpa}
-              </span>
+            <div className="text-xs sm:text-sm text-text">
+              {resume.education.degree} | {resume.education.location}
             </div>
 
-            <div className="pt-1">
-              <TodoMarker label={education.graduationDateMarker} />
+            <div className="font-mono text-xs text-text-muted">
+              CGPA: {resume.education.cgpa}
             </div>
           </div>
         </section>
 
-        {/* Experience Section */}
-        <section aria-labelledby="resume-experience">
+        {/* Technical Skills Section */}
+        <section aria-labelledby="resume-skills">
           <h2
-            id="resume-experience"
-            className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-6"
-          >
-            Professional Experience
-          </h2>
-
-          <div className="space-y-8">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="space-y-2">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between font-mono text-xs">
-                  <span className="text-text font-semibold text-sm">
-                    {exp.role} ·{" "}
-                    <span className="font-normal text-text-muted">
-                      {exp.company}
-                    </span>
-                  </span>
-                  <span className="text-text-muted">
-                    {exp.period} · {exp.location}
-                  </span>
-                </div>
-
-                {exp.permissionMarker && (
-                  <div className="py-1">
-                    <TodoMarker label={exp.permissionMarker} />
-                  </div>
-                )}
-
-                <ul className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed list-outside pl-4">
-                  {exp.bullets.map((b, idx) => (
-                    <li key={idx} className="list-disc">
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Flagship Projects Section */}
-        <section aria-labelledby="resume-projects">
-          <h2
-            id="resume-projects"
-            className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-6"
-          >
-            Flagship Engineering Implementations
-          </h2>
-
-          <div className="space-y-6">
-            {flagshipProjects.map((p) => (
-              <div key={p.slug} className="space-y-1.5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between font-mono text-xs">
-                  <Link
-                    href={`/work/${p.slug}`}
-                    className="text-text font-semibold text-sm hover:text-accent underline underline-offset-2"
-                  >
-                    {p.title}
-                  </Link>
-                  <span className="text-text-muted">{p.year}</span>
-                </div>
-
-                <div className="font-mono text-[11px] text-text-faint">
-                  Stack: {p.stack.join(" · ")}
-                </div>
-
-                <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-                  {p.headline}. {p.outcome}.
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Technical Stack Section */}
-        <section aria-labelledby="resume-stack">
-          <h2
-            id="resume-stack"
+            id="resume-skills"
             className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-4"
           >
-            Technical Stack
+            Technical Skills
           </h2>
 
           <div className="space-y-3 font-mono text-xs">
-            {stackCategories.map((cat) => (
+            {resume.technicalSkills.map((group) => (
               <div
-                key={cat.category}
+                key={group.category}
                 className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2"
               >
                 <span className="sm:col-span-4 text-text-muted font-medium">
-                  {cat.category}:
+                  {group.category}:
                 </span>
-                <span className="sm:col-span-8 text-text">
-                  {cat.skills.map((s) => s.name).join(", ")}
-                </span>
+                <span className="sm:col-span-8 text-text">{group.items}</span>
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Certifications & Achievements Section */}
+        <section aria-labelledby="resume-certifications">
+          <h2
+            id="resume-certifications"
+            className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-4"
+          >
+            Certifications &amp; Achievements
+          </h2>
+
+          <ul className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed list-outside pl-4">
+            {resume.certifications.map((item) => (
+              <li key={item} className="list-disc">
+                {item}
+              </li>
+            ))}
+          </ul>
         </section>
       </article>
     </div>
