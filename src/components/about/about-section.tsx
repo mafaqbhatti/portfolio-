@@ -56,7 +56,7 @@ export function AboutSection() {
               href="/resume"
               className="text-text hover:text-accent transition-colors duration-150 underline underline-offset-4 focus-visible:rounded"
             >
-              Résumé (Web & PDF) →
+              Resume (Web &amp; PDF) →
             </Link>
 
             {/* Kaggle link: Omitted site-wide unless verified per spec */}

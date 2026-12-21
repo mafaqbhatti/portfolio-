@@ -42,8 +42,47 @@ export const flagshipProjects: FlagshipProject[] = [
     ],
   },
   {
-    slug: "fencekeep",
+    slug: "policy-copilot-platform",
     index: "02",
+    title: "Policy Copilot Platform — Secure Multi-Tenant LLM/RAG Platform",
+    headline:
+      "12-layer multi-tenant HR/IT policy copilot with SQL-enforced RBAC (FORCE RLS + pgvector), 4-stage guardrails, SHA-256 human approvals, and a CI-gated 6-suite eval harness",
+    outcome:
+      "0 leaks across 40 adversarial cases, 1.00 citation validity & recall@5 on live Gemini 2.5 evals, backed by 670 automated tests",
+    role: "Lead AI Platform & Security Engineer",
+    year: "2026",
+    timeframe: "Dec 2026",
+    stack: [
+      "Python 3.12",
+      "FastAPI",
+      "PostgreSQL (FORCE RLS)",
+      "pgvector",
+      "SQLAlchemy",
+      "MCP",
+      "LiteLLM",
+      "React 19",
+      "Redis",
+      "Prometheus",
+      "Pytest",
+    ],
+    heroMetric: {
+      value: "0 Leaks",
+      label: "40 Adversarial Cases (1.00 Citations)",
+    },
+    metricsFootnote:
+      "Verified across 40 adversarial leakage probes (negative control: 26 leaks when ACL widened), 11/11 live production smoke checks, and 661 backend + 9 frontend tests.",
+    summary: [
+      "Built a 12-layer multi-tenant LLM/RAG platform with tenant and role access control enforced inside PostgreSQL (SET LOCAL ROLE + FORCE ROW LEVEL SECURITY + 768-dim pgvector + tsvector RRF) before chunks ever reach the LLM.",
+      "Implemented 4-stage prompt-injection and PII guardrails (input, retrieved context, output, tool arguments) blocking attacks pre-LLM with 0.0% false positives across 129 benign prompts.",
+      "Added human-in-the-loop approvals cryptographically bound to the SHA-256 hash of exact tool arguments with separation of duties, append-only audit logs, Prometheus telemetry, and a 6-suite CI eval gate.",
+    ],
+    repoUrl: "https://github.com/mafaqbhatti/policy-copilot-platform",
+    demoUrl: "https://policy-copilot-web.vercel.app",
+    markers: [],
+  },
+  {
+    slug: "fencekeep",
+    index: "03",
     title: "Fencekeep — Engineering Decision Knowledge Graph",
     headline:
       "Multi-tenant FalkorDB knowledge graph that traces why decisions were made, flags premise drift, and grounds answers with verified quotes",
@@ -78,7 +117,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "finops-graphrag",
-    index: "03",
+    index: "04",
     title: "FinOps GraphRAG Engine",
     headline: "Knowledge graph retrieval engine with 50× lower inference cost",
     outcome:
@@ -113,7 +152,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "market-intelligence",
-    index: "04",
+    index: "05",
     title: "Distributed Multi-Agent Market Intelligence System",
     headline:
       "Parallel fan-out / fan-in multi-agent system on LangGraph and Groq",
@@ -139,7 +178,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "hireflow-recruitment",
-    index: "05",
+    index: "06",
     title: "HireFlow AI Recruitment Platform",
     headline:
       "Autonomous 5-agent AI recruitment pipeline compressing weeks into 3 minutes",
@@ -174,7 +213,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "nerf-turntable",
-    index: "06",
+    index: "07",
     title: "NeRF Turntable — 2D to 3D Neural View Synthesis",
     headline:
       "From-scratch PyTorch Neural Radiance Field synthesizing 360° novel views from circular photographs",

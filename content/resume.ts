@@ -18,6 +18,12 @@ export interface ResumeSkillGroup {
   items: string;
 }
 
+export interface ResumePublicationOrAchievement {
+  title: string;
+  details: string;
+  href?: string;
+}
+
 export const resume = {
   name: "M Afaq Bhatti",
   location: "Islamabad, Pakistan",
@@ -100,12 +106,22 @@ export const resume = {
       ],
     },
     {
-      title: "MarketMind: Parallel Multi-Agent Market Intelligence System",
-      slug: "market-intelligence",
-      stack: ["LangGraph", "Groq (LLaMA-3.3)", "Streamlit", "AWS EC2"],
+      title: "Policy Copilot Platform: Secure Multi-Tenant LLM/RAG Platform",
+      slug: "policy-copilot-platform",
+      stack: [
+        "Python",
+        "FastAPI",
+        "PostgreSQL (RLS)",
+        "SQLAlchemy",
+        "MCP",
+        "LiteLLM",
+        "Redis",
+        "Prometheus",
+        "Pytest",
+      ],
       bullets: [
-        "Architected a fan-out/fan-in system running 5 specialist agents in parallel, cutting latency from about 11.8s to 2.3s (5x faster) across 100 test evaluation cycles.",
-        "Deployed on AWS EC2 with a live Streamlit dashboard and timeout fallbacks that stop slow APIs stalling runs.",
+        "Built a 12-layer multi-tenant LLM/RAG platform with access control enforced inside the retrieval query, validated citations and injection/PII guardrails; 0 leaks across 40 adversarial cases.",
+        "Added human approvals bound to exact tool arguments, audit logs and metrics; backed by 665 passing tests.",
       ],
     },
   ] satisfies ResumeProject[],
@@ -141,8 +157,18 @@ export const resume = {
         "Docker, AWS (EC2, S3), MLflow, DVC, GitHub Actions CI/CD, Pytest, Linux/Bash, Git",
     },
   ] satisfies ResumeSkillGroup[],
-  certifications: [
-    "Kaggle Global Top-14 Data Scientist: Ranked Top 14 worldwide out of thousands of AI/ML practitioners for advanced feature engineering, model optimization, and competitive modeling.",
-    "Certifications: Complete Data Science, ML & NLP Bootcamp | Prompt Engineering & Generative AI | Advanced SQL (Kaggle)",
-  ],
+  publicationsAndAchievements: [
+    {
+      title:
+        "Spatiotemporal Deep Learning for Weekly Flood Extent Forecasting in Pakistan: Evaluation on the Record 2022 Floods",
+      details:
+        "M. A. Bhatti, Q. Malik, U. Nauman, A. Tanveer, A. M. Usman. Zenodo, 2026. DOI: 10.5281/zenodo.25273396",
+      href: "https://doi.org/10.5281/zenodo.25273396",
+    },
+    {
+      title: "Kaggle Global Top-14 Data Scientist",
+      details:
+        "Ranked Top 14 worldwide out of thousands of AI/ML practitioners for advanced feature engineering, model optimization, and competitive modeling.",
+    },
+  ] satisfies ResumePublicationOrAchievement[],
 };

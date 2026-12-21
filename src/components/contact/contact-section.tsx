@@ -68,7 +68,7 @@ export function ContactSection() {
               href="/resume"
               className="text-text hover:text-accent underline underline-offset-4 transition-colors duration-150 inline-flex items-center gap-1 focus-visible:rounded"
             >
-              <span>View Web Résumé</span>
+              <span>View Web Resume</span>
               <span>→</span>
             </Link>
           </div>

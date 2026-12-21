@@ -41,7 +41,7 @@ export function Footer() {
               href="/resume"
               className="hover:text-text transition-colors duration-150 focus-visible:rounded"
             >
-              Résumé
+              Resume
             </Link>
           </div>
         </div>

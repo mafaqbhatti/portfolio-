@@ -43,10 +43,8 @@ export const experiences: ExperienceItem[] = [
     location: "Islamabad, PK",
     period: "Dec 2025 – Present",
     bullets: [
-      "Architect production RAG and GraphRAG knowledge pipelines (LangChain, LangGraph) over unstructured documents and databases, cutting manual verification and document retrieval time by 70%.",
-      "Develop autonomous LangGraph agentic workflows and tool-calling systems to automate decision-making; containerized and deployed scalable FastAPI microservices via Docker on AWS (EC2, S3).",
-      "Built VisionAttend, a deep learning biometric verification system incorporating RetinaFace (CNN) for face detection, ArcFace embeddings, and anti-spoofing liveness classification with a PostgreSQL backend.",
-      "Establish automated experiment tracking and model evaluation frameworks using MLflow and DVC, conducting systematic error analysis and hyperparameter sweeps.",
+      "Built and optimized RAG/GraphRAG pipelines, cutting manual verification and document retrieval time by 70%, and delivered LLM chatbots and LangGraph agentic workflows.",
+      "Developed computer vision pipelines, including VisionAttend face-recognition attendance (RetinaFace, ArcFace, anti-spoofing), and deployed ML services with FastAPI, Docker and AWS.",
     ],
   },
   {
@@ -56,21 +54,19 @@ export const experiences: ExperienceItem[] = [
     location: "Islamabad, PK",
     period: "Sep 2025 – Nov 2025",
     bullets: [
-      "Developed deep learning and NLP embedding pipelines for semantic candidate evaluation, optimizing cosine retrieval precision across high-dimensional vector spaces.",
-      "Built an intelligent Support Ticket Assistant combining supervised text classification with an LLM-powered RAG pipeline to automate context-grounded response generation.",
-      "Engineered an automated document OCR and table extraction pipeline with deterministic image preprocessing, cleansing, and tabular feature extraction for ERP reconciliation.",
-      "Trained and evaluated supervised classification models for transaction anomaly detection, performing rigorous feature engineering and confusion-matrix error analysis.",
+      "Developed a Resume Screening and Ranking System using NLP-based document parsing, semantic embeddings and fit-based scoring to rank applicants against job descriptions.",
+      "Built support ticket categorization with urgency detection and RAG-based response drafting, plus a finance intelligence system for transaction classification and anomaly detection.",
     ],
   },
   {
     id: "itsolera",
     company: "ITSOLERA",
     role: "Data Science Intern",
-    location: "Islamabad, PK",
+    location: "Rawalpindi, PK",
     period: "Jul 2025 – Sep 2025",
     bullets: [
-      "Collaborated in a cross-functional technical team to develop, train, and deploy 6 production ML and deep learning models, including LSTM recurrent neural networks for temporal pattern forecasting.",
-      "Implemented complete MLOps lifecycle (DVC, MLflow, GitHub Actions CI/CD) and deployed containerized REST APIs in Python, accelerating release turnaround by 40%.",
+      "Led a 5-member Data Science team (1 of 7 intern teams), managing planning, task delegation and end-to-end delivery across 6 ML projects.",
+      "Built a Road Accident Prediction model (92% accuracy) and a time series forecasting model (85% accuracy) for Scotland’s birth rate using statistical and deep learning techniques.",
     ],
   },
 ];
@@ -139,6 +135,7 @@ export const stackCategories: StackCategory[] = [
         name: "Python",
         usedIn: [
           "LittleLife",
+          "Policy Copilot Platform",
           "Fencekeep",
           "FinOps GraphRAG",
           "MarketMind",
@@ -150,6 +147,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "TypeScript / JavaScript",
         usedIn: [
+          "Policy Copilot Platform (React 19 + TS)",
           "Fencekeep Web UI (React 19)",
           "MarketMind UI",
           "AssessOps CBT Platform",
@@ -163,6 +161,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "SQL",
         usedIn: [
+          "Policy Copilot Platform (PostgreSQL 17 FORCE RLS + pgvector)",
           "FinOps GraphRAG",
           "Relational schema design",
           "ITSOLERA pipelines",
@@ -235,6 +234,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "MCP (Model Context Protocol)",
         usedIn: [
+          "Policy Copilot Platform (Platform-owned manifests, strict JSON schemas & SHA-256 approvals)",
           "Fencekeep (16 read-only knowledge graph tools over stdio, SSE & HTTP)",
         ],
       },
@@ -258,6 +258,7 @@ export const stackCategories: StackCategory[] = [
         name: "FastAPI",
         usedIn: [
           "ElevenSoftwares production microservices",
+          "Policy Copilot Platform (12-layer RBAC RAG & SSE API)",
           "Fencekeep (REST + SSE API & lifespan graph store)",
           "FinOps GraphRAG",
           "LittleLife (agentic orchestrator API)",
@@ -268,6 +269,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Server-Sent Events (SSE)",
         usedIn: [
+          "Policy Copilot Platform (Direct fetch SSE with live mid-stream retraction)",
           "Fencekeep (Streaming cited agent steps & reasoning subgraphs)",
           "LLM Streaming (Token-by-token generation)",
           "AgenticHire real-time agent output",
@@ -276,6 +278,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "React 19, Vite & Next.js",
         usedIn: [
+          "Policy Copilot Platform (React 19 + TS on Vercel)",
           "Fencekeep (React 19, Vite, Tailwind v4, react-force-graph-2d)",
           "HireFlow (Next.js 14 portal)",
           "NeRF Turntable (React 19 studio)",
@@ -331,6 +334,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "LLM & RAG Evaluation Harnesses",
         usedIn: [
+          "Policy Copilot Platform (6-suite CI eval gate, 40-case leakage & live Gemini calibration)",
           "Fencekeep (40-question strict & LLM-as-judge suite vs. Dense/Keyword RAG)",
           "FinOps GraphRAG (Token & cost telemetry)",
         ],
@@ -338,6 +342,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "Selenium & Pytest",
         usedIn: [
+          "Policy Copilot Platform (661 backend pytest tests + 9 Vitest tests)",
           "Fencekeep (68 unit, logic & integration tests via pytest-asyncio)",
           "AssessOps (Automated headless E2E testing container)",
           "MLOps Blueprint unit suites",
@@ -401,6 +406,7 @@ export const stackCategories: StackCategory[] = [
       {
         name: "PostgreSQL & MongoDB",
         usedIn: [
+          "Policy Copilot Platform (PostgreSQL 17 FORCE RLS, pgvector & tsvector RRF)",
           "AssessOps (MongoDB document persistence)",
           "PostgreSQL structured relational storage",
           "LittleLife (PostGIS hazard state & decision audit)",

@@ -99,14 +99,15 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
+      <body
+        suppressHydrationWarning
+        className="bg-bg text-text min-h-screen flex flex-col selection:bg-highlight selection:text-accent-ink"
+      >
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-      </head>
-      <body className="bg-bg text-text min-h-screen flex flex-col selection:bg-highlight selection:text-accent-ink">
         <SkipLink />
         <Header hasWritingPosts={writingEnabled} />
         <main id="main-content" className="flex-1 focus:outline-none">

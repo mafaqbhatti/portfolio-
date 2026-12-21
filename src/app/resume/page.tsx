@@ -5,7 +5,7 @@ import { identity } from "@/content/profile";
 import { resume } from "@/content/resume";
 
 export const metadata: Metadata = {
-  title: "Résumé",
+  title: "Resume",
   description: resume.summary,
   alternates: {
     canonical: "/resume",
@@ -49,7 +49,7 @@ export default function ResumePage() {
         </div>
       </div>
 
-      {/* Résumé Document Sheet */}
+      {/* Resume Document Sheet */}
       <article className="border hairline-border rounded bg-surface p-8 sm:p-12 print:border-none print:p-0 print:bg-transparent space-y-10">
         {/* Document Header */}
         <header className="border-b hairline-b pb-8">
@@ -245,19 +245,38 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* Certifications & Achievements Section */}
-        <section aria-labelledby="resume-certifications">
+        {/* Publications & Achievements Section */}
+        <section aria-labelledby="resume-publications-achievements">
           <h2
-            id="resume-certifications"
+            id="resume-publications-achievements"
             className="font-mono text-xs text-text font-semibold pb-2 border-b hairline-b mb-4"
           >
-            Certifications &amp; Achievements
+            Publications &amp; Achievements
           </h2>
 
-          <ul className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed list-outside pl-4">
-            {resume.certifications.map((item) => (
-              <li key={item} className="list-disc">
-                {item}
+          <ul className="space-y-3 text-xs sm:text-sm text-text-muted leading-relaxed list-outside pl-4">
+            {resume.publicationsAndAchievements.map((item) => (
+              <li key={item.title} className="list-disc">
+                {item.href ? (
+                  <>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-text font-semibold hover:text-accent underline underline-offset-2"
+                    >
+                      {item.title}
+                    </a>
+                    <div className="mt-0.5 text-text-muted">{item.details}</div>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-text font-semibold">
+                      {item.title}:
+                    </span>{" "}
+                    {item.details}
+                  </>
+                )}
               </li>
             ))}
           </ul>

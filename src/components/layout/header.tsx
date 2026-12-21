@@ -66,7 +66,7 @@ export function Header({ hasWritingPosts = false }: HeaderProps) {
             href="/resume"
             className="hover:text-text transition-colors duration-150 focus-visible:rounded"
           >
-            Résumé
+            Resume
           </Link>
         </nav>
 

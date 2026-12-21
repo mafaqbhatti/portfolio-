@@ -32,6 +32,26 @@ export function SelectedWork() {
             </div>
           </div>
         );
+      case "policy-copilot-platform":
+        return (
+          <div className="w-full h-full p-4 flex flex-col justify-between bg-surface border border-border rounded shadow-xl">
+            <div className="font-mono text-[10px] text-text-muted flex justify-between">
+              <span>ZERO-TRUST LLM/RAG</span>
+              <span className="text-cyan font-semibold">0 / 40 LEAKS</span>
+            </div>
+            <div className="py-2">
+              <div className="text-xs font-mono text-text font-bold mb-1">
+                FORCE RLS + pgvector + MCP
+              </div>
+              <div className="text-[11px] text-text-muted">
+                12 layers · 4-stage guardrails · SHA-256 approvals · 670 tests
+              </div>
+            </div>
+            <div className="font-mono text-[10px] text-text-faint">
+              FastAPI · PostgreSQL 17 · LiteLLM · React 19
+            </div>
+          </div>
+        );
       case "fencekeep":
         return (
           <div className="w-full h-full p-4 flex flex-col justify-between bg-surface border border-border rounded shadow-xl">
@@ -164,10 +184,7 @@ export function SelectedWork() {
             onMouseLeave={() => setHoveredSlug(null)}
             className="group relative"
           >
-            <Link
-              href={`/work/${project.slug}`}
-              className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-baseline transition-colors duration-150 group-hover:bg-surface-2/60 px-3 -mx-3 rounded"
-            >
+            <div className="relative py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-baseline transition-colors duration-150 group-hover:bg-surface-2/60 px-3 -mx-3 rounded">
               {/* Dossier Index */}
               <div className="md:col-span-1 font-mono text-sm text-text-muted">
                 {project.index}
@@ -176,13 +193,45 @@ export function SelectedWork() {
               {/* Title & Structured Outcome */}
               <div className="md:col-span-6">
                 <h3 className="font-display font-bold text-xl sm:text-2xl text-text group-hover:text-accent transition-colors duration-150">
-                  {project.title}
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="focus-visible:outline-none focus-visible:underline"
+                  >
+                    <span className="absolute inset-0" aria-hidden="true" />
+                    {project.title}
+                  </Link>
                 </h3>
                 <p className="text-sm text-text-muted mt-1 leading-relaxed">
                   {project.outcome}
                 </p>
+                {(project.demoUrl || project.repoUrl) && (
+                  <div className="relative z-10 mt-3 flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-accent/40 bg-accent-subtle text-accent hover:border-accent transition-colors duration-150"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border hairline-border bg-surface text-text-muted hover:text-text hover:border-text-muted transition-colors duration-150"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                )}
                 {project.markers.length > 0 && (
-                  <div className="mt-2">
+                  <div className="relative z-10 mt-2">
                     <TodoMarker label={project.markers[0]} />
                   </div>
                 )}
@@ -198,7 +247,7 @@ export function SelectedWork() {
                 <span>{project.year}</span>
                 <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
               </div>
-            </Link>
+            </div>
 
             {/* Desktop Floating Preview Card */}
             {hoveredSlug === project.slug && (

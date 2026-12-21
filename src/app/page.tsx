@@ -62,7 +62,7 @@ export default function Home() {
                 className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-4 py-3 rounded border hairline-border bg-surface text-text hover:border-text-muted hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <Download className="w-3.5 h-3.5 text-text-muted" />
-                <span>Résumé</span>
+                <span>Resume</span>
               </Link>
 
               <div className="flex shrink-0 items-center gap-2">
