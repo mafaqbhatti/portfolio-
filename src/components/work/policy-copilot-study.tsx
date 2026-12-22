@@ -556,8 +556,8 @@ export function PolicyCopilotStudy() {
         <div className="space-y-4 text-sm text-text-muted">
           <div>
             <h4 className="font-mono text-xs uppercase tracking-wider text-text font-semibold mb-1">
-              Trade-Off 1: Serverless Per-Instance Rate Buckets vs Persistent SQL
-              Quotas
+              Trade-Off 1: Serverless Per-Instance Rate Buckets vs Persistent
+              SQL Quotas
             </h4>
             <p className="text-xs leading-relaxed">
               Vercel Fluid Compute scales statelessly, so in-memory token
@@ -588,9 +588,9 @@ export function PolicyCopilotStudy() {
             <p className="text-xs leading-relaxed">
               Connecting over Supavisor transaction mode (:6543) breaks
               server-side prepared statements under connection multiplexing.
-              Passing <code>prepare_threshold=None</code> to <code>psycopg</code>{" "}
-              3 while keeping <code>SET LOCAL ROLE</code> and{" "}
-              <code>set_config(&apos;app.tenant_id&apos;, ..., true)</code>{" "}
+              Passing <code>prepare_threshold=None</code> to{" "}
+              <code>psycopg</code> 3 while keeping <code>SET LOCAL ROLE</code>{" "}
+              and <code>set_config(&apos;app.tenant_id&apos;, ..., true)</code>{" "}
               strictly transaction-scoped resolved pooling conflicts without
               weakening tenant isolation.
             </p>
