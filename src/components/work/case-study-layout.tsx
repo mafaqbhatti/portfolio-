@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { FlagshipProject } from "@/content/types";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import { TodoMarker } from "@/components/ui/todo-marker";
 
 export interface CaseStudyTocSection {
@@ -75,14 +77,79 @@ export function CaseStudyLayout({
       </div>
 
       {/* Hero Title & Headline */}
-      <div className="mb-12 border-b hairline-b pb-8">
-        <div className="font-mono text-xs text-text-muted mb-2">
-          Case Study / {project.index}
+      <div className="mb-10 border-b hairline-b pb-8">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-text-muted mb-2">
+          <span>Case Study / {project.index}</span>
+          <span aria-hidden="true" className="text-text-faint">
+            ·
+          </span>
+          <span className="text-accent dark:text-cyan">{project.category}</span>
+          <span aria-hidden="true" className="text-text-faint">
+            ·
+          </span>
+          <span>{project.timeframe}</span>
         </div>
         <h1 className="font-h2 text-text mb-4">{project.title}</h1>
         <p className="text-lg text-text-muted max-w-[68ch] leading-relaxed">
           {project.headline}
         </p>
+
+        {/* Action Links & Hero Metric Row */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="inline-flex items-baseline gap-2.5 rounded border hairline-border bg-surface px-3.5 py-2 font-mono">
+            <span className="text-base font-bold text-accent dark:text-cyan tabular-nums">
+              {project.heroMetric.value}
+            </span>
+            <span className="text-xs text-text-muted">
+              {project.heroMetric.label}
+            </span>
+          </div>
+
+          {(project.demoUrl || project.repoUrl) && (
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded bg-accent px-3.5 py-2 font-medium text-accent-ink hover:opacity-95 transition-opacity duration-150"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded border hairline-border bg-surface px-3.5 py-2 text-text hover:border-text-muted hover:bg-surface-2 transition-colors duration-150"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>View Source</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Hero Cover Visual */}
+        <figure className="mt-8 overflow-hidden rounded-lg border hairline-border bg-surface-2">
+          <div className="relative aspect-[16/9] w-full">
+            <Image
+              src={project.coverImage}
+              alt={project.coverAlt}
+              fill
+              priority
+              sizes="(max-width: 1120px) 100vw, 1072px"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5 dark:ring-white/10"
+            />
+          </div>
+        </figure>
 
         {project.markers.length > 0 && (
           <div className="mt-4">

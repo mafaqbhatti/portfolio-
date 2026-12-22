@@ -40,6 +40,12 @@ export async function generateMetadata({
       title: `${project.title} — Case Study`,
       description: project.outcome,
       type: "article",
+      images: [
+        {
+          url: project.coverImage,
+          alt: project.coverAlt,
+        },
+      ],
     },
   };
 }

@@ -61,6 +61,9 @@ export interface FlagshipProject {
   slug: string;
   index: string;
   title: string;
+  category: string;
+  coverImage: string;
+  coverAlt: string;
   headline: string;
   outcome: string;
   role: string;

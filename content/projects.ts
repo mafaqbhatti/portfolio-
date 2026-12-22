@@ -5,6 +5,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "flood-forecasting",
     index: "01",
     title: "LittleLife",
+    category: "Geospatial ML · Agentic Response",
+    coverImage: "/images/work/covers/flood-forecasting.jpg",
+    coverAlt:
+      "LittleLife ML dashboard showing Pakistan 2022 flood inundation polygons, 84.06% recall benchmarks, and PostGIS agentic response telemetry",
     headline:
       "Flood Forecasting and Disaster Management System — a satellite ML core with an autonomous agentic response layer",
     outcome:
@@ -37,6 +41,7 @@ export const flagshipProjects: FlagshipProject[] = [
       "Combined a ResNet18 spatial feature extractor with a ConvLSTM temporal encoder and U-Net decoder, estimating uncertainty via Monte Carlo Dropout.",
       "Extended the model into LittleLife: a polyglot disaster-management system where a Python agentic orchestrator watches the shared PostGIS schema, scores district risk, and signals a Go operational core that owns alerts, voice IVR, escalation, and routing.",
     ],
+    repoUrl: "https://github.com/mafaqbhatti/littlelife-ml",
     markers: [
       "TODO(owner): confirm these are the final numbers; baseline model and its scores; sample prediction maps; error analysis",
     ],
@@ -45,6 +50,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "policy-copilot-platform",
     index: "02",
     title: "Policy Copilot Platform — Secure Multi-Tenant LLM/RAG Platform",
+    category: "Zero-Trust LLM · RAG Security",
+    coverImage: "/images/work/covers/policy-copilot-platform.jpg",
+    coverAlt:
+      "Policy Copilot Platform UI displaying role-filtered policy assistant citations alongside the live red-team Trust Console showing blocked prompt injections and SQL RLS enforcement",
     headline:
       "12-layer multi-tenant HR/IT policy copilot with SQL-enforced RBAC (FORCE RLS + pgvector), 4-stage guardrails, SHA-256 human approvals, and a CI-gated 6-suite eval harness",
     outcome:
@@ -84,6 +93,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "fencekeep",
     index: "03",
     title: "Fencekeep — Engineering Decision Knowledge Graph",
+    category: "Knowledge Graph · MCP",
+    coverImage: "/images/work/covers/fencekeep.jpg",
+    coverAlt:
+      "Fencekeep decision trace UI answering why the events pipeline moved to Amazon MSK with verified ADR quotes alongside an interactive FalkorDB reasoning subgraph",
     headline:
       "Multi-tenant FalkorDB knowledge graph that traces why decisions were made, flags premise drift, and grounds answers with verified quotes",
     outcome:
@@ -119,6 +132,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "finops-graphrag",
     index: "04",
     title: "FinOps GraphRAG Engine",
+    category: "FinOps · Dual-Level GraphRAG",
+    coverImage: "/images/work/covers/finops-graphrag.jpg",
+    coverAlt:
+      "LightRAG FinOps GraphRAG Workbench UI featuring five retrieval modes, dual-level entity synthesis, local corpus telemetry, and a 50x inference cost benchmark",
     headline: "Knowledge graph retrieval engine with 50× lower inference cost",
     outcome:
       "50× lower inference cost versus traditional dense-vector pipelines",
@@ -154,6 +171,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "market-intelligence",
     index: "05",
     title: "Distributed Multi-Agent Market Intelligence System",
+    category: "Multi-Agent · LangGraph",
+    coverImage: "/images/work/covers/market-intelligence.jpg",
+    coverAlt:
+      "MarketMind multi-agent financial terminal displaying an AAPL 70% BUY verdict, signal radar, weighted signal bars, and five parallel specialist agent scores",
     headline:
       "Parallel fan-out / fan-in multi-agent system on LangGraph and Groq",
     outcome: "5× faster execution than sequential multi-agent execution",
@@ -172,6 +193,7 @@ export const flagshipProjects: FlagshipProject[] = [
       "Implemented using LangGraph with Groq-hosted LLaMA-3.3 for sub-second inference, fanning out concurrently and synthesizing into a unified trading verdict.",
       "Deployed on AWS EC2 and monitored with a live Streamlit operational interface.",
     ],
+    repoUrl: "https://github.com/mafaqbhatti/marketMind",
     markers: [
       'TODO(owner): confirm the exact agent list (the old site\'s diagram showed six nodes: Market Data, Price Action, Sentiment, On-Chain, Macro, Risk; reconcile with "5 agents"), measurement method, repo link',
     ],
@@ -180,6 +202,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "hireflow-recruitment",
     index: "06",
     title: "HireFlow AI Recruitment Platform",
+    category: "Autonomous Agents · Kafka",
+    coverImage: "/images/work/covers/hireflow-recruitment.jpg",
+    coverAlt:
+      "HireFlow autonomous recruitment Kanban pipeline across Applied, Assessment, Voice Interview, and Hired columns with a live Web Speech AI interview panel",
     headline:
       "Autonomous 5-agent AI recruitment pipeline compressing weeks into 3 minutes",
     outcome:
@@ -215,6 +241,10 @@ export const flagshipProjects: FlagshipProject[] = [
     slug: "nerf-turntable",
     index: "07",
     title: "NeRF Turntable — 2D to 3D Neural View Synthesis",
+    category: "3D Vision · Neural Rendering",
+    coverImage: "/images/work/covers/nerf-turntable.jpg",
+    coverAlt:
+      "NeRF Turntable 3D Studio viewport showing real PyTorch synthesized novel views of a ceramic mug across multiple 360-degree orbital angles with camera ring topology",
     headline:
       "From-scratch PyTorch Neural Radiance Field synthesizing 360° novel views from circular photographs",
     outcome:
