@@ -28,7 +28,7 @@ export function FencekeepDiagram() {
               height="182"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -50,7 +50,7 @@ export function FencekeepDiagram() {
               height="26"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -71,7 +71,7 @@ export function FencekeepDiagram() {
               height="26"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -92,7 +92,7 @@ export function FencekeepDiagram() {
               height="26"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -113,14 +113,14 @@ export function FencekeepDiagram() {
               height="36"
               rx="2"
               fill="var(--surface)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
               x="79"
               y="171"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8.5"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -140,7 +140,7 @@ export function FencekeepDiagram() {
           </g>
 
           {/* Arrow Sources -> FalkorDB */}
-          <path d="M 142 113 L 194 113" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 142 113 L 194 113" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Center Top: FalkorDB Graph */}
           <g>
@@ -184,7 +184,7 @@ export function FencekeepDiagram() {
               height="26"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -205,7 +205,7 @@ export function FencekeepDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -221,7 +221,7 @@ export function FencekeepDiagram() {
           </g>
 
           {/* Bidirectional Extraction & Drift Layer */}
-          <path d="M 250 144 L 250 198" stroke="#00D2B4" strokeWidth="1.25" />
+          <path d="M 250 144 L 250 198" stroke="var(--telemetry-cyan)" strokeWidth="1.25" />
           <path d="M 348 198 L 348 144" stroke="#1A56DB" strokeWidth="1.25" />
 
           <g>
@@ -232,7 +232,7 @@ export function FencekeepDiagram() {
               height="118"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -253,14 +253,14 @@ export function FencekeepDiagram() {
               height="34"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
               x="299"
               y="243"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8.5"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -285,7 +285,7 @@ export function FencekeepDiagram() {
               height="34"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -312,16 +312,16 @@ export function FencekeepDiagram() {
           </g>
 
           {/* Arrows FalkorDB -> Query & Action Surfaces */}
-          <path d="M 404 70 L 456 70" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 404 70 L 456 70" stroke="var(--text-muted)" strokeWidth="1.5" />
           <path
             d="M 404 118 C 430 118, 432 184, 456 184"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 404 134 C 424 134, 430 278, 456 278"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
@@ -384,7 +384,7 @@ export function FencekeepDiagram() {
               x="540"
               y="108"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8"
               fontFamily="var(--font-geist-mono)"
             >
@@ -401,7 +401,7 @@ export function FencekeepDiagram() {
               height="90"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -439,7 +439,7 @@ export function FencekeepDiagram() {
               x="540"
               y="208"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8"
               fontFamily="var(--font-geist-mono)"
             >
@@ -456,7 +456,7 @@ export function FencekeepDiagram() {
               height="72"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text

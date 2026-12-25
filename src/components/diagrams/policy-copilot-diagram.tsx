@@ -28,7 +28,7 @@ export function PolicyCopilotDiagram() {
               height="182"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -50,7 +50,7 @@ export function PolicyCopilotDiagram() {
               height="34"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -82,14 +82,14 @@ export function PolicyCopilotDiagram() {
               height="40"
               rx="2"
               fill="var(--surface)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
               x="82"
               y="112"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8.5"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -114,7 +114,7 @@ export function PolicyCopilotDiagram() {
               height="48"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -159,7 +159,7 @@ export function PolicyCopilotDiagram() {
               height="94"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -197,7 +197,7 @@ export function PolicyCopilotDiagram() {
               x="82"
               y="292"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8"
               fontFamily="var(--font-geist-mono)"
             >
@@ -216,7 +216,7 @@ export function PolicyCopilotDiagram() {
           </g>
 
           {/* Arrow Client -> FastAPI Core */}
-          <path d="M 148 113 L 196 113" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 148 113 L 196 113" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Center Top: FastAPI Orchestrator */}
           <g>
@@ -260,7 +260,7 @@ export function PolicyCopilotDiagram() {
               height="26"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -281,7 +281,7 @@ export function PolicyCopilotDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -297,13 +297,13 @@ export function PolicyCopilotDiagram() {
           </g>
 
           {/* Bidirectional Core <-> Postgres FORCE RLS */}
-          <path d="M 252 144 L 252 198" stroke="#00D2B4" strokeWidth="1.25" />
+          <path d="M 252 144 L 252 198" stroke="var(--telemetry-cyan)" strokeWidth="1.25" />
           <path d="M 352 198 L 352 144" stroke="#1A56DB" strokeWidth="1.25" />
 
           {/* Dashed Telemetry Arrow Core -> Observability */}
           <path
             d="M 196 134 C 174 134, 174 268, 148 268"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             strokeDasharray="3 3"
             fill="none"
@@ -318,7 +318,7 @@ export function PolicyCopilotDiagram() {
               height="118"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1.25"
             />
             <text
@@ -340,14 +340,14 @@ export function PolicyCopilotDiagram() {
               height="34"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
               x="302"
               y="243"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8.5"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -372,7 +372,7 @@ export function PolicyCopilotDiagram() {
               height="34"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -399,16 +399,16 @@ export function PolicyCopilotDiagram() {
           </g>
 
           {/* Arrows Core -> Right Column */}
-          <path d="M 408 72 L 456 72" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 408 72 L 456 72" stroke="var(--text-muted)" strokeWidth="1.5" />
           <path
             d="M 408 118 C 432 118, 434 190, 456 190"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 408 134 C 426 134, 430 280, 456 280"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
@@ -471,7 +471,7 @@ export function PolicyCopilotDiagram() {
               x="540"
               y="106"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8"
               fontFamily="var(--font-geist-mono)"
             >
@@ -488,7 +488,7 @@ export function PolicyCopilotDiagram() {
               height="98"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -506,7 +506,7 @@ export function PolicyCopilotDiagram() {
               x="540"
               y="171"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8.5"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -554,7 +554,7 @@ export function PolicyCopilotDiagram() {
               height="70"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text

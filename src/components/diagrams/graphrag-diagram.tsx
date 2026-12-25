@@ -28,7 +28,7 @@ export function GraphRAGDiagram() {
               height="70"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -54,7 +54,7 @@ export function GraphRAGDiagram() {
             </text>
           </g>
 
-          <path d="M 125 145 L 175 145" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 125 145 L 175 145" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Router */}
           <g>
@@ -105,13 +105,13 @@ export function GraphRAGDiagram() {
           {/* Dual Paths */}
           <path
             d="M 285 125 C 320 125, 330 65, 360 65"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.5"
             fill="none"
           />
           <path
             d="M 285 165 C 320 165, 330 225, 360 225"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.5"
             fill="none"
           />
@@ -125,7 +125,7 @@ export function GraphRAGDiagram() {
               height="70"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -143,7 +143,7 @@ export function GraphRAGDiagram() {
               x="425"
               y="76"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -171,7 +171,7 @@ export function GraphRAGDiagram() {
               height="70"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -210,13 +210,13 @@ export function GraphRAGDiagram() {
           {/* Converge to Synthesis */}
           <path
             d="M 490 65 C 515 65, 520 125, 535 125"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.5"
             fill="none"
           />
           <path
             d="M 490 225 C 515 225, 520 165, 535 165"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.5"
             fill="none"
           />

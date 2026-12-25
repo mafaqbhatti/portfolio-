@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A0D14",
+          backgroundColor: "#0F172A",
           padding: "80px",
           fontFamily: "system-ui, sans-serif",
           border: "1px solid rgba(255, 255, 255, 0.08)",
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
           >
             <span
               style={{
-                color: "#F1F4F9",
+                color: "#F8FAFC",
                 fontSize: 26,
                 fontWeight: 700,
                 letterSpacing: "-0.03em",
@@ -77,7 +77,7 @@ export async function GET(req: NextRequest) {
         >
           <div
             style={{
-              color: "#F1F4F9",
+              color: "#F8FAFC",
               fontSize: 54,
               fontWeight: 700,
               lineHeight: 1.1,
@@ -114,7 +114,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           <div>Islamabad, Pakistan · Agentic Systems · GraphRAG · MLOps</div>
-          <div style={{ color: "#00D2B4" }}>afaqbhatti.dev</div>
+          <div style={{ color: "#91B4FF" }}>afaqbhatti.dev</div>
         </div>
       </div>,
       {

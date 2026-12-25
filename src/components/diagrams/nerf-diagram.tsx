@@ -28,7 +28,7 @@ export function NeRFDiagram() {
               height="80"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -64,7 +64,7 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 120 155 L 155 155" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 120 155 L 155 155" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Step 2: Stratified Ray Sampling */}
           <g>
@@ -75,7 +75,7 @@ export function NeRFDiagram() {
               height="100"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -93,7 +93,7 @@ export function NeRFDiagram() {
               x="210"
               y="148"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -122,7 +122,7 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 265 155 L 300 155" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 265 155 L 300 155" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Step 3: Harmonic Positional Encoding */}
           <g>
@@ -180,7 +180,7 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 405 155 L 435 155" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 405 155 L 435 155" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Step 4: 8-Layer MLP */}
           <g>
@@ -237,7 +237,7 @@ export function NeRFDiagram() {
               x="485"
               y="178"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -257,7 +257,7 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 535 155 L 560 155" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 535 155 L 560 155" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Step 5: Volume Rendering */}
           <g>
@@ -268,7 +268,7 @@ export function NeRFDiagram() {
               height="100"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1.5"
             />
             <text
@@ -286,7 +286,7 @@ export function NeRFDiagram() {
               x="592"
               y="152"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"

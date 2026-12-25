@@ -42,7 +42,7 @@ export function LittleLifeOrchestratorDiagram() {
               height="250"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -71,7 +71,7 @@ export function LittleLifeOrchestratorDiagram() {
                   height="30"
                   rx="2"
                   fill="var(--surface)"
-                  stroke="#1E2638"
+                  stroke="var(--text-muted)"
                   strokeWidth="1"
                 />
                 <text
@@ -128,10 +128,10 @@ export function LittleLifeOrchestratorDiagram() {
               {
                 y: 112,
                 label: "Surveillance · risk state",
-                color: "#00D2B4",
+                color: "var(--telemetry-cyan)",
               },
               { y: 152, label: "Signal handoff + retries", color: "#1A56DB" },
-              { y: 192, label: "Chat / IVR / admin APIs", color: "#00D2B4" },
+              { y: 192, label: "Chat / IVR / admin APIs", color: "var(--telemetry-cyan)" },
             ].map((item) => (
               <g key={item.label}>
                 <rect
@@ -179,7 +179,7 @@ export function LittleLifeOrchestratorDiagram() {
               height="250"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -208,7 +208,7 @@ export function LittleLifeOrchestratorDiagram() {
                   height="30"
                   rx="2"
                   fill="var(--surface)"
-                  stroke="#1E2638"
+                  stroke="var(--text-muted)"
                   strokeWidth="1"
                 />
                 <text
@@ -279,7 +279,7 @@ export function LittleLifeOrchestratorDiagram() {
               height="62"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -320,14 +320,14 @@ export function LittleLifeOrchestratorDiagram() {
               height="25"
               rx="2"
               fill="var(--surface)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
               x="371"
               y="355"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"

@@ -26,7 +26,7 @@ export function MarketIntelligenceDiagram() {
               height="70"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -52,34 +52,34 @@ export function MarketIntelligenceDiagram() {
             </text>
           </g>
 
-          {/* Fan-Out Curves (Slate #1E2638) */}
+          {/* Fan-Out Curves (Slate var(--text-muted)) */}
           <path
             d="M 125 160 C 180 160, 200 45, 245 45"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 125 160 C 180 160, 200 102, 245 102"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 125 160 C 180 160, 200 160, 245 160"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 125 160 C 180 160, 200 218, 245 218"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 125 160 C 180 160, 200 275, 245 275"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
@@ -93,7 +93,7 @@ export function MarketIntelligenceDiagram() {
               height="40"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -114,7 +114,7 @@ export function MarketIntelligenceDiagram() {
               height="40"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -135,7 +135,7 @@ export function MarketIntelligenceDiagram() {
               height="40"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -156,7 +156,7 @@ export function MarketIntelligenceDiagram() {
               height="40"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -177,7 +177,7 @@ export function MarketIntelligenceDiagram() {
               height="40"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -195,31 +195,31 @@ export function MarketIntelligenceDiagram() {
           {/* Fan-In Curves */}
           <path
             d="M 375 45 C 420 45, 435 160, 480 160"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 375 102 C 420 102, 435 160, 480 160"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 375 160 L 480 160"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 375 218 C 420 218, 435 160, 480 160"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
           <path
             d="M 375 275 C 420 275, 435 160, 480 160"
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1.25"
             fill="none"
           />
@@ -240,7 +240,7 @@ export function MarketIntelligenceDiagram() {
               x="545"
               y="152"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="10"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"

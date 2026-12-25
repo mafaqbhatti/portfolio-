@@ -190,8 +190,8 @@ function readPalette(): Palette {
     return {
       node: "#8F9CAE",
       edge: "#5A677A",
-      focus: "#00D2B4",
-      hub: "#FF5C35",
+      focus: "#91B4FF",
+      hub: "#0F172A",
       light: false,
     };
   }
@@ -207,8 +207,8 @@ function readPalette(): Palette {
     edge: light
       ? read("--text-muted", "#475569")
       : read("--text-faint", "#5A677A"),
-    focus: read("--telemetry-cyan", "#00D2B4"),
-    hub: read("--chart-3", "#FF5C35"),
+    focus: read("--telemetry-cyan", "#91B4FF"),
+    hub: read("--chart-3", "#0F172A"),
     light,
   };
 }
@@ -336,7 +336,7 @@ function drawGraph(
 
   ctx.shadowBlur = 0;
   ctx.globalAlpha = 0.9;
-  ctx.fillStyle = "rgba(255, 236, 224, 0.9)";
+  ctx.fillStyle = "rgba(248, 250, 252, 0.9)";
   ctx.beginPath();
   ctx.arc(hubX, hubY, 1.6, 0, TAU);
   ctx.fill();
@@ -549,7 +549,7 @@ export function HeroGraph() {
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label="Interactive network graph of four systems clusters: agents, retrieval, fine-tuning, and evaluation. An orange query hub follows the cursor and highlights the five nearest nodes in cyan."
+          aria-label="Interactive network graph of four systems clusters: agents, retrieval, fine-tuning, and evaluation. A query hub follows the cursor and highlights the five nearest nodes in blue."
           className="absolute inset-0 block h-full w-full max-w-full touch-pan-y"
         />
 

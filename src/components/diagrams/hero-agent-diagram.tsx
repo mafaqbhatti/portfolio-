@@ -60,7 +60,7 @@ export function HeroAgentDiagram() {
 
           {/* Technical Corner Registration Crosshairs */}
           <g
-            stroke="#1E2638"
+            stroke="var(--text-muted)"
             strokeWidth="1"
             strokeLinecap="round"
             opacity="0.8"
@@ -78,8 +78,8 @@ export function HeroAgentDiagram() {
             <line x1="446" y1="322" x2="446" y2="330" />
           </g>
 
-          {/* Hairline Connective Wires (Slate #1E2638) */}
-          <g fill="none" stroke="#1E2638" strokeWidth="1.25">
+          {/* Hairline Connective Wires (Slate var(--text-muted)) */}
+          <g fill="none" stroke="var(--text-muted)" strokeWidth="1.25">
             <path d="M 112 170 C 138 170, 142 40, 168 40" />
             <path d="M 112 170 C 138 170, 142 105, 168 105" />
             <path d="M 112 170 L 168 170" />
@@ -122,27 +122,27 @@ export function HeroAgentDiagram() {
                 </animateMotion>
               </circle>
 
-              <circle r="1.75" fill="#00D2B4">
+              <circle r="1.75" fill="var(--telemetry-cyan)">
                 <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s">
                   <mpath href="#cad-o1" />
                 </animateMotion>
               </circle>
-              <circle r="1.75" fill="#00D2B4">
+              <circle r="1.75" fill="var(--telemetry-cyan)">
                 <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.7s">
                   <mpath href="#cad-o2" />
                 </animateMotion>
               </circle>
-              <circle r="1.75" fill="#00D2B4">
+              <circle r="1.75" fill="var(--telemetry-cyan)">
                 <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.0s">
                   <mpath href="#cad-o3" />
                 </animateMotion>
               </circle>
-              <circle r="1.75" fill="#00D2B4">
+              <circle r="1.75" fill="var(--telemetry-cyan)">
                 <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.3s">
                   <mpath href="#cad-o4" />
                 </animateMotion>
               </circle>
-              <circle r="1.75" fill="#00D2B4">
+              <circle r="1.75" fill="var(--telemetry-cyan)">
                 <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.6s">
                   <mpath href="#cad-o5" />
                 </animateMotion>
@@ -159,7 +159,7 @@ export function HeroAgentDiagram() {
               height="44"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -205,7 +205,7 @@ export function HeroAgentDiagram() {
                 height="36"
                 rx="2"
                 fill="var(--surface-2)"
-                stroke="#1E2638"
+                stroke="var(--text-muted)"
                 strokeWidth="1"
               />
               <text
@@ -233,7 +233,7 @@ export function HeroAgentDiagram() {
           {/* Node 06: Fan-In Synthesis / Trading Verdict */}
           <g>
             {/* In Pin */}
-            <circle cx="348" cy="170" r="2" fill="#00D2B4" />
+            <circle cx="348" cy="170" r="2" fill="var(--telemetry-cyan)" />
 
             <rect
               x="348"
@@ -248,7 +248,7 @@ export function HeroAgentDiagram() {
             <text
               x="356"
               y="163"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8.5"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"

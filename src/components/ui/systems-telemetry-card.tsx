@@ -65,7 +65,7 @@ export function SystemsTelemetryCard() {
             <defs>
               <linearGradient id="swissWire" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#1A56DB" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#00D2B4" stopOpacity="0.8" />
+                <stop offset="100%" stopColor="var(--telemetry-cyan)" stopOpacity="0.8" />
               </linearGradient>
             </defs>
 
@@ -132,7 +132,7 @@ export function SystemsTelemetryCard() {
                 x="190"
                 y="31"
                 textAnchor="middle"
-                fill="var(--cyan)"
+                fill="var(--telemetry-cyan)"
                 fontSize="8"
                 fontFamily="var(--font-geist-mono)"
               >
@@ -224,14 +224,14 @@ export function SystemsTelemetryCard() {
                 height="40"
                 rx="2"
                 fill="var(--surface)"
-                stroke="var(--cyan)"
+                stroke="var(--telemetry-cyan)"
                 strokeWidth="1"
               />
               <text
                 x="345"
                 y="62"
                 textAnchor="middle"
-                fill="var(--cyan)"
+                fill="var(--telemetry-cyan)"
                 fontSize="8"
                 fontWeight="600"
                 fontFamily="var(--font-geist-mono)"

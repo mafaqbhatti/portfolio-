@@ -66,8 +66,8 @@ export function SelectedWork() {
 
                   {/* Top Overlay Bar: Dossier Index & Hero Benchmark Pill */}
                   <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 font-mono text-[11px]">
-                    <span className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-[#0A0D14]/90 px-2.5 py-1 text-[#F1F4F9] shadow-sm backdrop-blur-md">
-                      <span className="text-[#00D2B4] font-semibold">
+                    <span className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-[#0F172A]/90 px-2.5 py-1 text-[#F8FAFC] shadow-sm backdrop-blur-md">
+                      <span className="text-[#91B4FF] font-semibold">
                         {project.index}
                       </span>
                       <span className="text-white/35" aria-hidden="true">
@@ -76,8 +76,8 @@ export function SelectedWork() {
                       <span className="text-white/90">{project.year}</span>
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 rounded border border-[#00D2B4]/35 bg-[#0A0D14]/90 px-2.5 py-1 text-[#F1F4F9] shadow-sm backdrop-blur-md">
-                      <span className="font-semibold text-[#00D2B4] tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 rounded border border-[#91B4FF]/35 bg-[#0F172A]/90 px-2.5 py-1 text-[#F8FAFC] shadow-sm backdrop-blur-md">
+                      <span className="font-semibold text-[#91B4FF] tabular-nums">
                         {project.heroMetric.value}
                       </span>
                       <span className="hidden sm:inline text-white/85 whitespace-nowrap">

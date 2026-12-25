@@ -24,7 +24,7 @@ export function FloodPipelineDiagram() {
               height="270"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -46,7 +46,7 @@ export function FloodPipelineDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -67,7 +67,7 @@ export function FloodPipelineDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -88,7 +88,7 @@ export function FloodPipelineDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -109,7 +109,7 @@ export function FloodPipelineDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -130,7 +130,7 @@ export function FloodPipelineDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -151,7 +151,7 @@ export function FloodPipelineDiagram() {
               height="28"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -167,7 +167,7 @@ export function FloodPipelineDiagram() {
           </g>
 
           {/* Connective Line 1 */}
-          <path d="M 150 160 L 195 160" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 150 160 L 195 160" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Group 2: ResNet18 Spatial Encoder */}
           <g>
@@ -178,7 +178,7 @@ export function FloodPipelineDiagram() {
               height="160"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -237,7 +237,7 @@ export function FloodPipelineDiagram() {
           </g>
 
           {/* Connective Line 2 */}
-          <path d="M 310 160 L 350 160" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 310 160 L 350 160" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Group 3: ConvLSTM Temporal Modeling */}
           <g>
@@ -248,7 +248,7 @@ export function FloodPipelineDiagram() {
               height="160"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -280,14 +280,14 @@ export function FloodPipelineDiagram() {
               height="32"
               rx="2"
               fill="var(--surface)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
               x="407"
               y="170"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="10"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -307,7 +307,7 @@ export function FloodPipelineDiagram() {
           </g>
 
           {/* Connective Line 3 */}
-          <path d="M 465 160 L 505 160" stroke="#1E2638" strokeWidth="1.5" />
+          <path d="M 465 160 L 505 160" stroke="var(--text-muted)" strokeWidth="1.5" />
 
           {/* Group 4: U-Net Decoder & MC Dropout */}
           <g>
@@ -350,7 +350,7 @@ export function FloodPipelineDiagram() {
               height="30"
               rx="2"
               fill="var(--surface)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -370,14 +370,14 @@ export function FloodPipelineDiagram() {
               height="30"
               rx="2"
               fill="var(--surface)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
               x="562"
               y="201"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"

@@ -54,7 +54,7 @@ export function HireFlowDiagram() {
               height="80"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -72,7 +72,7 @@ export function HireFlowDiagram() {
               x="110"
               y="58"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -89,7 +89,7 @@ export function HireFlowDiagram() {
             >
               Groq LLaMA 3 70B (Score ≥60)
             </text>
-            <path d="M 110 100 L 110 135" stroke="#00D2B4" strokeWidth="1.5" />
+            <path d="M 110 100 L 110 135" stroke="var(--telemetry-cyan)" strokeWidth="1.5" />
           </g>
 
           {/* Agent 2 */}
@@ -148,7 +148,7 @@ export function HireFlowDiagram() {
               height="80"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#1E2638"
+              stroke="var(--text-muted)"
               strokeWidth="1"
             />
             <text
@@ -183,7 +183,7 @@ export function HireFlowDiagram() {
             >
               Multi-criteria (Score ≥50)
             </text>
-            <path d="M 530 100 L 530 135" stroke="#1E2638" strokeWidth="1.5" />
+            <path d="M 530 100 L 530 135" stroke="var(--text-muted)" strokeWidth="1.5" />
           </g>
 
           {/* Bottom Row: Agents 4, 5 & Delivery */}
@@ -196,7 +196,7 @@ export function HireFlowDiagram() {
               height="80"
               rx="2"
               fill="var(--surface-2)"
-              stroke="#00D2B4"
+              stroke="var(--telemetry-cyan)"
               strokeWidth="1"
             />
             <text
@@ -214,7 +214,7 @@ export function HireFlowDiagram() {
               x="170"
               y="248"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="9"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"
@@ -231,7 +231,7 @@ export function HireFlowDiagram() {
             >
               Web Speech TTS/STT + 24h JWT
             </text>
-            <path d="M 170 175 L 170 210" stroke="#00D2B4" strokeWidth="1.5" />
+            <path d="M 170 175 L 170 210" stroke="var(--telemetry-cyan)" strokeWidth="1.5" />
           </g>
 
           {/* Agent 5 */}
@@ -282,7 +282,7 @@ export function HireFlowDiagram() {
               x="480"
               y="278"
               textAnchor="middle"
-              fill="#00D2B4"
+              fill="var(--telemetry-cyan)"
               fontSize="8"
               fontFamily="var(--font-geist-mono)"
               fontWeight="600"

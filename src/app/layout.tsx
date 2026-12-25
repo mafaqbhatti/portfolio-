@@ -8,10 +8,7 @@ import { hasWritingPosts } from "@/lib/writing";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0A0D14" },
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
-  ],
+  themeColor: "#0F172A",
   width: "device-width",
   initialScale: 1,
 };
@@ -55,17 +52,11 @@ export const metadata: Metadata = {
 const themeScript = `
 (function() {
   try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.classList.toggle('light', saved === 'light');
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    } else {
-      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      document.documentElement.classList.toggle('light', prefersLight);
-      document.documentElement.classList.toggle('dark', !prefersLight);
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.replace('dark', 'light');
     }
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    // Keep the default dark theme when storage is unavailable.
   }
 })();
 `;
@@ -97,7 +88,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`dark ${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <body
         suppressHydrationWarning
