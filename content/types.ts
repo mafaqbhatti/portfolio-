@@ -53,7 +53,8 @@ export interface StackCategory {
   category: string;
   skills: Array<{
     name: string;
-    usedIn: string[];
+    logo: string;
+    usedIn: string;
   }>;
 }
 

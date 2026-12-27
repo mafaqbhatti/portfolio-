@@ -1,49 +1,77 @@
+"use client";
+
+import { useState } from "react";
 import { stackCategories } from "@/content/profile";
 
 export function StackSection() {
+  const [active, setActive] = useState<string | null>(null);
+
   return (
     <section
       id="stack"
-      aria-label="Technical stack and usage"
+      aria-labelledby="stack-heading"
       className="max-w-[1120px] mx-auto px-6 section-padding border-t hairline-t"
     >
-      {/* Section Header */}
       <div className="mb-12">
         <span className="font-mono text-xs text-text-muted">04 / Stack</span>
-        <h2 className="font-h2 text-text mt-2">
-          Technical stack and verified system usage.
+        <h2 id="stack-heading" className="font-h2 text-text mt-2">
+          Technical stack
         </h2>
-        <p className="text-text-muted text-sm sm:text-base mt-2 max-w-[68ch]">
-          Grouped by discipline. Every technology is tied to a system shipped or
-          evaluated in production.
+        <p className="text-text-muted text-sm sm:text-base mt-2">
+          Select a logo to see where I used it.
         </p>
       </div>
-
-      {/* Structural Tabular Grid (No logos, no pills) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {stackCategories.map((group) => (
+        {stackCategories.map(({ category, skills }) => (
           <div
-            key={group.category}
-            className="border hairline-border rounded bg-surface p-6 flex flex-col justify-between"
+            key={category}
+            className="border hairline-border rounded bg-surface p-5"
           >
-            <div>
-              <div className="font-mono text-xs text-text pb-3 border-b hairline-b font-semibold">
-                {group.category}
-              </div>
-
-              <ul className="mt-4 divide-y divide-border">
-                {group.skills.map((skill) => (
-                  <li key={skill.name} className="py-2.5 flex flex-col gap-0.5">
-                    <span className="font-mono text-xs text-text font-medium">
-                      {skill.name}
-                    </span>
-                    <span className="font-sans text-xs text-text-muted leading-snug">
-                      {skill.usedIn.join(", ")}
+            <h3 className="font-mono text-xs text-text pb-3 border-b hairline-b font-semibold">
+              {category}
+            </h3>
+            <ul className="mt-4 grid grid-cols-4 gap-2">
+              {skills.map(({ logo, name, usedIn }, index) => {
+                const mask =
+                  "url(/stack/" + logo + ".svg) center / contain no-repeat";
+                return (
+                  <li key={logo} className="relative">
+                    <button
+                      type="button"
+                      aria-label={name}
+                      aria-describedby={"usage-" + logo}
+                      onMouseEnter={() => setActive(logo)}
+                      onMouseLeave={() => setActive(null)}
+                      onFocus={() => setActive(logo)}
+                      onBlur={() => setActive(null)}
+                      onClick={(e) => {
+                        e.currentTarget.focus();
+                        setActive(logo);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") setActive(null);
+                      }}
+                      className="grid place-items-center w-full h-14 rounded text-text hover:bg-accent-subtle hover:text-cyan focus-visible:text-cyan transition-colors"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="block w-8 h-8 bg-current"
+                        style={{ mask, WebkitMask: mask }}
+                      />
+                    </button>
+                    <span
+                      role="tooltip"
+                      id={"usage-" + logo}
+                      hidden={active !== logo}
+                      className={`absolute bottom-full z-20 w-44 rounded border border-border bg-bg p-3 text-xs text-text-muted shadow-lg pointer-events-none ${index % 4 === 0 ? "left-0" : index % 4 === 3 ? "right-0" : "left-1/2 -translate-x-1/2"}`}
+                    >
+                      <strong className="block text-text mb-1">{name}</strong>
+                      {usedIn}
                     </span>
                   </li>
-                ))}
-              </ul>
-            </div>
+                );
+              })}
+            </ul>
           </div>
         ))}
       </div>

@@ -126,75 +126,94 @@ export const aboutCopy = {
     "What I’m looking for: Full-time AI/ML engineering roles and remote engineering teams shipping production LLM systems.",
 };
 
-// Grouped by discipline and verified against active repositories & production systems
 export const stackCategories: StackCategory[] = [
   {
-    category: "Languages & Core Runtimes",
+    category: "Languages & Runtimes",
     skills: [
       {
         name: "Python",
-        usedIn: [
-          "LittleLife",
-          "Policy Copilot Platform",
-          "Fencekeep",
-          "FinOps GraphRAG",
-          "MarketMind",
-          "AgenticHire",
-          "NeRF Turntable",
-          "MLOps Blueprint",
-        ],
+        logo: "python",
+        usedIn: "Fencekeep and LittleLife",
       },
       {
-        name: "TypeScript / JavaScript",
-        usedIn: [
-          "Policy Copilot Platform (React 19 + TS)",
-          "Fencekeep Web UI (React 19)",
-          "MarketMind UI",
-          "AssessOps CBT Platform",
-          "Portfolio Website",
-        ],
+        name: "TypeScript",
+        logo: "typescript",
+        usedIn: "Policy Copilot and MarketMind",
+      },
+      {
+        name: "JavaScript",
+        logo: "javascript",
+        usedIn: "AssessOps",
       },
       {
         name: "C++",
-        usedIn: ["Foundational systems & algorithm design at COMSATS"],
+        logo: "cplusplus",
+        usedIn: "Data structures and algorithms at COMSATS",
       },
       {
-        name: "SQL",
-        usedIn: [
-          "Policy Copilot Platform (PostgreSQL 17 FORCE RLS + pgvector)",
-          "FinOps GraphRAG",
-          "Relational schema design",
-          "ITSOLERA pipelines",
-        ],
+        name: "Node.js",
+        logo: "nodedotjs",
+        usedIn: "AssessOps API gateway",
+      },
+      {
+        name: "LaTeX",
+        logo: "latex",
+        usedIn: "ATS Resume Compiler",
+      },
+      {
+        name: "HTML",
+        logo: "html5",
+        usedIn: "LLM Streaming",
+      },
+      {
+        name: "CSS",
+        logo: "css",
+        usedIn: "AgenticHire",
       },
     ],
   },
   {
-    category: "Machine Learning & 3D Vision",
+    category: "Machine Learning & Vision",
     skills: [
       {
         name: "PyTorch",
-        usedIn: [
-          "LittleLife (ConvLSTM + U-Net)",
-          "NeRF Turntable (Volumetric Rendering)",
-        ],
-      },
-      {
-        name: "NeRF & COLMAP",
-        usedIn: [
-          "NeRF Turntable 3D (Structure-from-Motion & Instant-NGP view synthesis)",
-        ],
-      },
-      {
-        name: "scikit-learn",
-        usedIn: [
-          "MLOps Production Blueprint",
-          "ITSOLERA tabular baseline models",
-        ],
+        logo: "pytorch",
+        usedIn: "LittleLife flood forecasting and NeRF Turntable with COLMAP",
       },
       {
         name: "TensorFlow",
-        usedIn: ["ITSOLERA computer vision & forecasting models"],
+        logo: "tensorflow",
+        usedIn: "ITSOLERA vision and forecasting models",
+      },
+      {
+        name: "scikit-learn",
+        logo: "scikitlearn",
+        usedIn: "MLOps Production Blueprint",
+      },
+      {
+        name: "Jupyter",
+        logo: "jupyter",
+        usedIn: "LittleLife training notebooks",
+      },
+      {
+        name: "NVIDIA CUDA",
+        logo: "nvidia",
+        usedIn: "NeRF Turntable GPU training",
+      },
+      {
+        name: "Hugging Face",
+        logo: "huggingface",
+        usedIn: "Transformers and Accelerate for LLM fine-tuning",
+      },
+      {
+        name: "vLLM",
+        logo: "vllm",
+        usedIn: "Quantized LLM serving",
+      },
+      {
+        name: "Gradio",
+        logo: "gradio",
+        usedIn: "LLM fine-tuning and serving demo",
       },
     ],
   },
@@ -203,221 +222,218 @@ export const stackCategories: StackCategory[] = [
     skills: [
       {
         name: "LangGraph",
-        usedIn: [
-          "MarketMind (Parallel fan-out multi-agent financial intelligence)",
-        ],
-      },
-      {
-        name: "LightRAG",
-        usedIn: [
-          "FinOps GraphRAG Engine (Dual-level knowledge graph entity extraction)",
-        ],
+        logo: "langgraph",
+        usedIn: "MarketMind parallel agents",
       },
       {
         name: "LangChain",
-        usedIn: [
-          "AgenticHire (Multi-agent resume analysis)",
-          "Prompt chaining & evaluation",
-        ],
+        logo: "langchain",
+        usedIn: "AgenticHire resume analysis",
       },
       {
-        name: "Groq, Gemini & Multi-Provider LLMs",
-        usedIn: [
-          "Fencekeep (Groq · NVIDIA Nemotron · Cloudflare Workers AI · Gemini failover)",
-          "MarketMind",
-          "ATS Resume Compiler",
-          "FinOps GraphRAG",
-          "LittleLife (bilingual rescue chat)",
-          "AgenticHire",
-        ],
+        name: "Groq",
+        logo: "groq",
+        usedIn: "Fencekeep and ATS Resume Compiler",
       },
       {
-        name: "MCP (Model Context Protocol)",
-        usedIn: [
-          "Policy Copilot Platform (Platform-owned manifests, strict JSON schemas & SHA-256 approvals)",
-          "Fencekeep (16 read-only knowledge graph tools over stdio, SSE & HTTP)",
-        ],
+        name: "Gemini",
+        logo: "googlegemini",
+        usedIn: "FinOps GraphRAG with LightRAG",
       },
       {
-        name: "Pydantic v2 & Structured Outputs",
-        usedIn: [
-          "Fencekeep (Schema-constrained extraction, 2-model drift checks & settings)",
-          "FinOps GraphRAG & FastAPI contracts",
-        ],
+        name: "MCP",
+        logo: "modelcontextprotocol",
+        usedIn: "Fencekeep graph tools and Policy Copilot",
       },
       {
-        name: "LangSmith",
-        usedIn: ["Agent trace inspection & evaluation pipelines"],
+        name: "Pydantic",
+        logo: "pydantic",
+        usedIn: "Fencekeep structured outputs",
+      },
+      {
+        name: "Cloudflare Workers AI",
+        logo: "cloudflare",
+        usedIn: "Fencekeep model failover",
+      },
+      {
+        name: "FalkorDB",
+        logo: "falkordb",
+        usedIn: "Fencekeep knowledge graph and Cypher queries",
       },
     ],
   },
   {
-    category: "Backends, Streaming & Interactive UIs",
+    category: "APIs & Interfaces",
     skills: [
       {
         name: "FastAPI",
-        usedIn: [
-          "ElevenSoftwares production microservices",
-          "Policy Copilot Platform (12-layer RBAC RAG & SSE API)",
-          "Fencekeep (REST + SSE API & lifespan graph store)",
-          "FinOps GraphRAG",
-          "LittleLife (agentic orchestrator API)",
-          "AgenticHire",
-          "ATS Resume Compiler",
-        ],
+        logo: "fastapi",
+        usedIn: "Fencekeep and Policy Copilot SSE streams",
       },
       {
-        name: "Server-Sent Events (SSE)",
-        usedIn: [
-          "Policy Copilot Platform (Direct fetch SSE with live mid-stream retraction)",
-          "Fencekeep (Streaming cited agent steps & reasoning subgraphs)",
-          "LLM Streaming (Token-by-token generation)",
-          "AgenticHire real-time agent output",
-        ],
+        name: "React",
+        logo: "react",
+        usedIn: "Fencekeep and NeRF Turntable",
       },
       {
-        name: "React 19, Vite & Next.js",
-        usedIn: [
-          "Policy Copilot Platform (React 19 + TS on Vercel)",
-          "Fencekeep (React 19, Vite, Tailwind v4, react-force-graph-2d)",
-          "HireFlow (Next.js 14 portal)",
-          "NeRF Turntable (React 19 studio)",
-          "Portfolio Website (Next.js 15)",
-        ],
+        name: "Next.js",
+        logo: "nextdotjs",
+        usedIn: "HireFlow and this portfolio",
+      },
+      {
+        name: "Vite",
+        logo: "vite",
+        usedIn: "Fencekeep and FinOps GraphRAG",
+      },
+      {
+        name: "Tailwind CSS",
+        logo: "tailwindcss",
+        usedIn: "AgenticHire and Fencekeep",
       },
       {
         name: "Streamlit",
-        usedIn: [
-          "AgenticHire interactive recruiter studio",
-          "NeRF Turntable 3D controller",
-        ],
+        logo: "streamlit",
+        usedIn: "NeRF Turntable controller",
       },
       {
-        name: "Express.js & Node.js",
-        usedIn: ["AssessOps assessment engine & API gateway"],
+        name: "Express",
+        logo: "express",
+        usedIn: "AssessOps API gateway",
       },
       {
         name: "Flask",
-        usedIn: ["ITSOLERA model inference APIs", "MLOps Emotion Detection"],
+        logo: "flask",
+        usedIn: "ITSOLERA inference APIs",
       },
     ],
   },
   {
-    category: "MLOps, Orchestration & QA",
+    category: "MLOps, Testing & Monitoring",
     skills: [
       {
         name: "MLflow",
-        usedIn: [
-          "MLOps Production Blueprint (Experiment tracking & model registry)",
-          "ITSOLERA pipelines",
-        ],
+        logo: "mlflow",
+        usedIn: "MLOps Blueprint model registry",
       },
       {
         name: "DVC",
-        usedIn: [
-          "MLOps Production Blueprint (Data versioning & pipeline reproducibility)",
-          "ITSOLERA",
-        ],
+        logo: "dvc",
+        usedIn: "MLOps Blueprint data versioning",
       },
       {
         name: "Prefect",
-        usedIn: [
-          "MLOps Production Blueprint (Declarative DAG workflow orchestration)",
-        ],
+        logo: "prefect",
+        usedIn: "MLOps Blueprint orchestration",
       },
       {
         name: "BentoML",
-        usedIn: [
-          "MLOps Production Blueprint (Production containerized model packaging & serving)",
-        ],
+        logo: "bentoml",
+        usedIn: "MLOps Blueprint model serving",
       },
       {
-        name: "LLM & RAG Evaluation Harnesses",
-        usedIn: [
-          "Policy Copilot Platform (6-suite CI eval gate, 40-case leakage & live Gemini calibration)",
-          "Fencekeep (40-question strict & LLM-as-judge suite vs. Dense/Keyword RAG)",
-          "FinOps GraphRAG (Token & cost telemetry)",
-        ],
+        name: "pytest",
+        logo: "pytest",
+        usedIn: "Policy Copilot and Fencekeep evaluation suites",
       },
       {
-        name: "Selenium & Pytest",
-        usedIn: [
-          "Policy Copilot Platform (661 backend pytest tests + 9 Vitest tests)",
-          "Fencekeep (68 unit, logic & integration tests via pytest-asyncio)",
-          "AssessOps (Automated headless E2E testing container)",
-          "MLOps Blueprint unit suites",
-        ],
+        name: "Selenium",
+        logo: "selenium",
+        usedIn: "AssessOps end-to-end tests",
       },
       {
-        name: "mypy (strict), Ruff & uv",
-        usedIn: [
-          "Fencekeep (Strict Python 3.12 type checking, Ruff linting & uv packaging)",
-        ],
+        name: "Ruff",
+        logo: "ruff",
+        usedIn: "Fencekeep linting",
+      },
+      {
+        name: "uv",
+        logo: "uv",
+        usedIn: "Fencekeep Python packaging",
+      },
+      {
+        name: "Prometheus",
+        logo: "prometheus",
+        usedIn: "LLM serving and recommendation engine metrics",
+      },
+      {
+        name: "Grafana",
+        logo: "grafana",
+        usedIn: "Recommendation engine dashboards",
+      },
+      {
+        name: "GitHub Actions",
+        logo: "githubactions",
+        usedIn: "Automated tests and retraining pipelines",
+      },
+      {
+        name: "Jenkins",
+        logo: "jenkins",
+        usedIn: "AssessOps CI/CD",
       },
     ],
   },
   {
-    category: "Cloud, DevOps & Data Infrastructure",
+    category: "Cloud & Data Infrastructure",
     skills: [
       {
-        name: "Docker & Docker Compose",
-        usedIn: [
-          "Fencekeep (Multi-service FalkorDB, FastAPI & Caddy/Web stack)",
-          "AssessOps microservices",
-          "FinOps GraphRAG",
-          "MarketMind",
-          "MLOps Blueprint",
-        ],
+        name: "Docker",
+        logo: "docker",
+        usedIn: "Docker Compose for Fencekeep and MarketMind",
       },
       {
-        name: "Caddy, Nginx & Vercel",
-        usedIn: [
-          "Fencekeep (Caddy 2.10 auto-HTTPS, unbuffered SSE & Vercel /api rewrites)",
-          "FinOps GraphRAG (Nginx reverse proxy)",
-        ],
+        name: "AWS",
+        logo: "amazonwebservices",
+        usedIn: "Fencekeep EC2 and S3 deployments",
       },
       {
-        name: "Jenkins",
-        usedIn: [
-          "AssessOps (Automated declarative CI/CD pipelines & build alerting)",
-        ],
+        name: "Terraform",
+        logo: "terraform",
+        usedIn: "MLOps Blueprint AWS infrastructure",
       },
       {
-        name: "Terraform / OpenTofu",
-        usedIn: [
-          "MLOps Production Blueprint (Declarative AWS infrastructure as code)",
-        ],
+        name: "OpenTofu",
+        logo: "opentofu",
+        usedIn: "MLOps Blueprint infrastructure",
       },
       {
-        name: "AWS (EC2, S3, Lambda, ECR)",
-        usedIn: [
-          "Fencekeep (EC2 t3.small, private S3 release bucket & zero-SSH SSM rollout)",
-          "MLOps Production Blueprint",
-          "FinOps GraphRAG",
-          "MarketMind",
-        ],
+        name: "Nginx",
+        logo: "nginx",
+        usedIn: "FinOps GraphRAG reverse proxy",
       },
       {
-        name: "FalkorDB & Cypher",
-        usedIn: [
-          "Fencekeep (Multi-tenant graphs, vector & full-text indexes, betweenness & labelPropagation)",
-        ],
+        name: "Caddy",
+        logo: "caddy",
+        usedIn: "Fencekeep HTTPS and streaming",
       },
       {
-        name: "PostgreSQL & MongoDB",
-        usedIn: [
-          "Policy Copilot Platform (PostgreSQL 17 FORCE RLS, pgvector & tsvector RRF)",
-          "AssessOps (MongoDB document persistence)",
-          "PostgreSQL structured relational storage",
-          "LittleLife (PostGIS hazard state & decision audit)",
-        ],
+        name: "Vercel",
+        logo: "vercel",
+        usedIn: "Policy Copilot frontend",
       },
       {
-        name: "GitHub Actions",
-        usedIn: [
-          "Automated CI test suites",
-          "ITSOLERA automated retraining workflows",
-        ],
+        name: "PostgreSQL",
+        logo: "postgresql",
+        usedIn: "Policy Copilot SQL policies and pgvector",
+      },
+      {
+        name: "MongoDB",
+        logo: "mongodb",
+        usedIn: "AssessOps document storage",
+      },
+      {
+        name: "Apache Kafka",
+        logo: "apachekafka",
+        usedIn: "AgenticHire event streaming",
+      },
+      {
+        name: "Prisma",
+        logo: "prisma",
+        usedIn: "AgenticHire database access",
+      },
+      {
+        name: "Redis",
+        logo: "redis",
+        usedIn: "AgenticHire and LLM serving",
       },
     ],
   },
