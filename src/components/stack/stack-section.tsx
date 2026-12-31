@@ -1,7 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { stackCategories } from "@/content/profile";
+
+const darkMarks = new Set([
+  "amazonwebservices",
+  "apachekafka",
+  "bentoml",
+  "express",
+  "flask",
+  "latex",
+  "modelcontextprotocol",
+  "prefect",
+  "vercel",
+  "scikitlearn",
+  "nextdotjs",
+  "prisma",
+]);
 
 export function StackSection() {
   const [active, setActive] = useState<string | null>(null);
@@ -10,7 +26,7 @@ export function StackSection() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="max-w-[1120px] mx-auto px-6 section-padding border-t hairline-t"
+      className="scroll-mt-24 sm:scroll-mt-16 max-w-[1120px] mx-auto px-6 section-padding border-t hairline-t"
     >
       <div className="mb-12">
         <span className="font-mono text-xs text-text-muted">04 / Stack</span>
@@ -32,8 +48,6 @@ export function StackSection() {
             </h3>
             <ul className="mt-4 grid grid-cols-4 gap-2">
               {skills.map(({ logo, name, usedIn }, index) => {
-                const mask =
-                  "url(/stack/" + logo + ".svg) center / contain no-repeat";
                 return (
                   <li key={logo} className="relative">
                     <button
@@ -51,13 +65,20 @@ export function StackSection() {
                       onKeyDown={(e) => {
                         if (e.key === "Escape") setActive(null);
                       }}
-                      className="grid place-items-center w-full h-14 rounded text-text hover:bg-accent-subtle hover:text-cyan focus-visible:text-cyan transition-colors"
+                      className="grid place-items-center w-full h-14 rounded hover:bg-accent-subtle focus-visible:bg-accent-subtle transition-colors"
                     >
                       <span
-                        aria-hidden="true"
-                        className="block w-8 h-8 bg-current"
-                        style={{ mask, WebkitMask: mask }}
-                      />
+                        className={`grid place-items-center w-11 h-11 rounded-md ${darkMarks.has(logo) ? "dark:bg-[#F8FAFC]" : logo === "ruff" ? "bg-[#0F172A]" : ""}`}
+                      >
+                        <Image
+                          src={`/stack/${logo}.svg`}
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 object-contain"
+                          unoptimized
+                        />
+                      </span>
                     </button>
                     <span
                       role="tooltip"

@@ -22,7 +22,7 @@ export function Header({ hasWritingPosts = false }: HeaderProps) {
 
   return (
     <header data-scrolled={scrolled} className="site-header">
-      <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-2 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between">
         {/* Wordmark (Space Grotesk) */}
         <Link
           href="/"
@@ -34,7 +34,7 @@ export function Header({ hasWritingPosts = false }: HeaderProps) {
         {/* Center/Right Nav (Small Mono) */}
         <nav
           aria-label="Main Navigation"
-          className="flex items-center gap-4 sm:gap-7 font-mono text-xs text-text-muted"
+          className="order-last sm:order-none w-full sm:w-auto flex items-center justify-between py-2 sm:py-0 sm:gap-5 lg:gap-7 font-mono text-xs text-text-muted"
         >
           <Link
             href="/#work"
@@ -53,6 +53,12 @@ export function Header({ hasWritingPosts = false }: HeaderProps) {
             className="hover:text-text transition-colors duration-150 focus-visible:rounded"
           >
             About
+          </Link>
+          <Link
+            href="/#stack"
+            className="hover:text-text transition-colors duration-150 focus-visible:rounded"
+          >
+            Skills
           </Link>
           {hasWritingPosts && (
             <Link
@@ -73,7 +79,7 @@ export function Header({ hasWritingPosts = false }: HeaderProps) {
         {/* Actions: Clean architectural availability chip & Theme toggle */}
         <div className="flex items-center gap-3">
           <div
-            className="hidden md:inline-flex items-center px-2.5 py-1 rounded border border-border font-mono text-[11px] text-text-muted bg-surface"
+            className="hidden lg:inline-flex items-center px-2.5 py-1 rounded border border-border font-mono text-[11px] text-text-muted bg-surface"
             title="Candidate availability"
           >
             <span>Open to AI/ML roles</span>
