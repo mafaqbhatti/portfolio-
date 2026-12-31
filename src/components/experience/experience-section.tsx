@@ -23,7 +23,8 @@ export function ExperienceSection() {
         {experiences.map((exp) => (
           <div
             key={exp.id}
-            className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
+            id={exp.id}
+            className="scroll-mt-24 sm:scroll-mt-16 py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
           >
             {/* Dates (Mono, left column) */}
             <div className="md:col-span-3 font-mono text-xs text-text-muted pt-1">

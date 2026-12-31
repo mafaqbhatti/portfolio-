@@ -37,16 +37,11 @@ export interface ExperienceItem {
 }
 
 export interface ProofMetric {
-  id: string;
+  source: string;
   value: string;
-  unit?: string;
   label: string;
-  source?: string;
-  badge?: string;
-  featured?: boolean;
   description: string;
   methodLink: string;
-  permissionMarker?: string;
 }
 
 export interface StackCategory {

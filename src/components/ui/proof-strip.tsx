@@ -1,91 +1,46 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { proofMetrics } from "@/content/profile";
-import { TodoMarker } from "@/components/ui/todo-marker";
 
 export function ProofStrip() {
   return (
     <section
-      aria-label="Verified system metrics"
+      aria-labelledby="results-title"
       className="w-full border-y hairline-b hairline-t bg-surface"
     >
-      <div className="max-w-[1120px] mx-auto px-6 py-10 sm:py-12">
-        {/* Section Coordinate Bar */}
-        <div className="mb-6 flex items-baseline justify-between border-b hairline-b pb-3 font-mono text-xs">
-          <span className="text-text-muted">00 / Verified Benchmarks</span>
+      <div className="max-w-[1120px] mx-auto px-6 py-8 sm:py-10">
+        <div className="mb-4 flex items-baseline justify-between border-b hairline-b pb-3 font-mono text-xs">
+          <h2 id="results-title" className="text-text-muted">
+            00 / Project benchmarks &amp; work results
+          </h2>
           <span className="hidden sm:inline text-[11px] text-text-faint">
-            Measured across eval suites &amp; production deployments
+            Select a result to view its source
           </span>
         </div>
-
-        {/* Aligned Metric Slabs (Subgrid rows on >=640px prevent ragged footer CTAs) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        <div className="grid grid-cols-1 min-[375px]:grid-cols-2 lg:grid-cols-4 gap-3">
           {proofMetrics.map((metric) => (
-            <article
-              key={metric.id}
-              className={`proof-slab gap-y-3 rounded border p-5 transition-colors duration-150 ${
-                metric.featured
-                  ? "bg-surface-2 border-accent hover:border-border-hover"
-                  : "bg-bg hairline-border hover:border-border-hover hover:bg-surface-2"
-              }`}
+            <Link
+              key={metric.label}
+              href={metric.methodLink}
+              className="group rounded border border-border bg-bg p-3 sm:p-4 transition-colors hover:border-accent hover:bg-surface-2 focus-visible:border-accent"
             >
-              {/* Track 1: Source System & Measurement Tag */}
-              <div className="flex items-center justify-between gap-2 pb-2.5 border-b hairline-b font-mono text-[10px]">
-                <span className="text-text-muted font-medium uppercase tracking-wider truncate">
-                  {metric.source ?? "System"}
-                </span>
-                {metric.badge && (
-                  <span
-                    className={`shrink-0 px-1.5 py-0.5 rounded border text-[10px] ${
-                      metric.featured
-                        ? "border-accent text-text bg-accent-subtle font-semibold"
-                        : "border-border text-text-muted bg-surface"
-                    }`}
-                  >
-                    {metric.badge}
-                  </span>
-                )}
+              <div className="flex items-center justify-between gap-1 font-mono text-[10px] uppercase tracking-wide text-text-muted">
+                {metric.source}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 group-hover:text-cyan"
+                />
               </div>
-
-              {/* Track 2: Tabular Metric Value & Headline Label */}
-              <div>
-                <div className="flex items-baseline gap-2 mb-1.5">
-                  <span className="font-mono text-3xl sm:text-4xl font-bold text-text tracking-tight tabular-nums">
-                    {metric.value}
-                  </span>
-                  {metric.unit && (
-                    <span className="font-mono text-[11px] text-text-muted">
-                      {metric.unit}
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="font-sans text-xs text-text font-semibold leading-snug">
-                  {metric.label}
-                </h3>
+              <div className="mt-2 font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-cyan">
+                {metric.value}
               </div>
-
-              {/* Track 3: Grounded Explanation */}
-              <p className="text-xs text-text-muted leading-relaxed">
+              <h3 className="mt-1 text-xs font-semibold text-text leading-snug">
+                {metric.label}
+              </h3>
+              <p className="mt-1 text-xs leading-snug text-text-muted">
                 {metric.description}
               </p>
-
-              {/* Track 4: Aligned Methodology Link */}
-              <div className="pt-3 border-t hairline-t">
-                {metric.permissionMarker ? (
-                  <TodoMarker label={metric.permissionMarker} />
-                ) : (
-                  <Link
-                    href={metric.methodLink}
-                    aria-label={`How ${metric.label} was measured`}
-                    className="inline-flex items-center justify-between w-full font-mono text-[11px] text-text-muted hover:text-accent transition-colors duration-150 group focus-visible:rounded"
-                  >
-                    <span>How measured</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-text-faint group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
-                  </Link>
-                )}
-              </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
