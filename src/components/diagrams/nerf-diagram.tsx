@@ -64,7 +64,11 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 120 155 L 155 155" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 120 155 L 155 155"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
 
           {/* Step 2: Stratified Ray Sampling */}
           <g>
@@ -122,7 +126,11 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 265 155 L 300 155" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 265 155 L 300 155"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
 
           {/* Step 3: Harmonic Positional Encoding */}
           <g>
@@ -180,7 +188,11 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 405 155 L 435 155" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 405 155 L 435 155"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
 
           {/* Step 4: 8-Layer MLP */}
           <g>
@@ -257,7 +269,11 @@ export function NeRFDiagram() {
             </text>
           </g>
 
-          <path d="M 535 155 L 560 155" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 535 155 L 560 155"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
 
           {/* Step 5: Volume Rendering */}
           <g>

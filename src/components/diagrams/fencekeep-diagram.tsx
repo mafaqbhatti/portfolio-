@@ -140,7 +140,11 @@ export function FencekeepDiagram() {
           </g>
 
           {/* Arrow Sources -> FalkorDB */}
-          <path d="M 142 113 L 194 113" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 142 113 L 194 113"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
 
           {/* Center Top: FalkorDB Graph */}
           <g>
@@ -221,7 +225,11 @@ export function FencekeepDiagram() {
           </g>
 
           {/* Bidirectional Extraction & Drift Layer */}
-          <path d="M 250 144 L 250 198" stroke="var(--telemetry-cyan)" strokeWidth="1.25" />
+          <path
+            d="M 250 144 L 250 198"
+            stroke="var(--telemetry-cyan)"
+            strokeWidth="1.25"
+          />
           <path d="M 348 198 L 348 144" stroke="#1A56DB" strokeWidth="1.25" />
 
           <g>
@@ -312,7 +320,11 @@ export function FencekeepDiagram() {
           </g>
 
           {/* Arrows FalkorDB -> Query & Action Surfaces */}
-          <path d="M 404 70 L 456 70" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 404 70 L 456 70"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
           <path
             d="M 404 118 C 430 118, 432 184, 456 184"
             stroke="var(--text-muted)"

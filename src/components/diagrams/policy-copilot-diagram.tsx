@@ -216,7 +216,11 @@ export function PolicyCopilotDiagram() {
           </g>
 
           {/* Arrow Client -> FastAPI Core */}
-          <path d="M 148 113 L 196 113" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 148 113 L 196 113"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
 
           {/* Center Top: FastAPI Orchestrator */}
           <g>
@@ -297,7 +301,11 @@ export function PolicyCopilotDiagram() {
           </g>
 
           {/* Bidirectional Core <-> Postgres FORCE RLS */}
-          <path d="M 252 144 L 252 198" stroke="var(--telemetry-cyan)" strokeWidth="1.25" />
+          <path
+            d="M 252 144 L 252 198"
+            stroke="var(--telemetry-cyan)"
+            strokeWidth="1.25"
+          />
           <path d="M 352 198 L 352 144" stroke="#1A56DB" strokeWidth="1.25" />
 
           {/* Dashed Telemetry Arrow Core -> Observability */}
@@ -399,7 +407,11 @@ export function PolicyCopilotDiagram() {
           </g>
 
           {/* Arrows Core -> Right Column */}
-          <path d="M 408 72 L 456 72" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <path
+            d="M 408 72 L 456 72"
+            stroke="var(--text-muted)"
+            strokeWidth="1.5"
+          />
           <path
             d="M 408 118 C 432 118, 434 190, 456 190"
             stroke="var(--text-muted)"

@@ -131,7 +131,11 @@ export function LittleLifeOrchestratorDiagram() {
                 color: "var(--telemetry-cyan)",
               },
               { y: 152, label: "Signal handoff + retries", color: "#1A56DB" },
-              { y: 192, label: "Chat / IVR / admin APIs", color: "var(--telemetry-cyan)" },
+              {
+                y: 192,
+                label: "Chat / IVR / admin APIs",
+                color: "var(--telemetry-cyan)",
+              },
             ].map((item) => (
               <g key={item.label}>
                 <rect
